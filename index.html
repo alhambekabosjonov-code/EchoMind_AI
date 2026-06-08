@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0D0B14" />
+  <meta name="description" content="EchoMind — Gen Z uchun AI asosidagi hissiy salomatlik hamrohi. CBT, DBT va IFS texnikalari bilan hissiyotlarni boshqarish." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="EchoMind" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <title>EchoMind — Hissiy salomatlik hamrohingiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+  /* ============================================================
+     EchoMind — Design System
+     Aesthetic: "Cozy Nocturne / Aurora Calm"
+     Warm dark cocoon + soft aurora glows + glass + grain
+     ============================================================ */
+  :root{
+    /* surfaces */
+    --bg-0:#0B0910;
+    --bg-1:#120F1B;
+    --bg-2:#1A1626;
+    --bg-3:#231D33;
+    --bg-4:#2D2640;
+    --glass:rgba(34,29,51,0.55);
+    --glass-2:rgba(45,38,64,0.45);
+    --line:rgba(255,255,255,0.075);
+    --line-2:rgba(255,255,255,0.13);
+
+    /* text */
+    --tx:#F5F0FB;
+    --tx-dim:#BCB2D4;
+    --tx-faint:#857BA0;
+
+    /* aurora accents */
+    --lav:#B59CFF;
+    --lav-soft:#cdb9ff;
+    --rose:#FF9EB1;
+    --mint:#7DE2C3;
+    --sky:#8FD0FF;
+    --gold:#FFD49B;
+    --red:#FF7A85;
+
+    /* gradients */
+    --grad-aurora:linear-gradient(135deg,#B59CFF 0%,#FF9EB1 55%,#FFD49B 100%);
+    --grad-lav:linear-gradient(135deg,#A78BFF,#C9B6FF);
+    --grad-mint:linear-gradient(135deg,#5fd6b5,#8ff0d6);
+    --grad-rose:linear-gradient(135deg,#ff8fa6,#ffc0cd);
+    --grad-sky:linear-gradient(135deg,#74c4ff,#a9defc);
+
+    /* shape */
+    --r-sm:12px;
+    --r:18px;
+    --r-lg:26px;
+    --r-xl:34px;
+    --r-pill:999px;
+
+    /* shadow */
+    --sh-soft:0 10px 30px -12px rgba(0,0,0,0.55);
+    --sh-card:0 16px 40px -18px rgba(0,0,0,0.7);
+    --sh-glow:0 0 40px -6px rgba(181,156,255,0.45);
+
+    --maxw:480px;
+    --tab-h:74px;
+    --ease:cubic-bezier(.22,.61,.36,1);
+    --font-display:"Fraunces",Georgia,serif;
+    --font-body:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    font-family:var(--font-body);
+    background:var(--bg-0);
+    color:var(--tx);
+    line-height:1.5;
+    overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+  input,textarea,select{font-family:inherit}
+  ::selection{background:rgba(181,156,255,.35)}
+
+  /* ---- App shell: phone frame on desktop, full screen on mobile ---- */
+  #app{
+    position:relative;
+    width:100%;
+    max-width:var(--maxw);
+    height:100dvh;
+    margin:0 auto;
+    background:var(--bg-1);
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    box-shadow:0 0 80px -20px rgba(0,0,0,.9);
+  }
+  @media(min-width:520px){
+    body{display:flex;align-items:center;justify-content:center;
+      background:radial-gradient(1200px 800px at 50% -10%,#1a1430,#070509 60%);padding:18px}
+    #app{height:min(900px,96dvh);border-radius:42px;border:1px solid var(--line-2)}
+  }
+
+  /* ---- Aurora background layers ---- */
+  .aurora{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+  .aurora b{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;mix-blend-mode:screen}
+  .aurora b:nth-child(1){width:340px;height:340px;background:#7b5cff;top:-90px;left:-70px;animation:float1 18s var(--ease) infinite alternate}
+  .aurora b:nth-child(2){width:300px;height:300px;background:#ff6f93;top:30%;right:-110px;animation:float2 22s var(--ease) infinite alternate}
+  .aurora b:nth-child(3){width:280px;height:280px;background:#2fb89a;bottom:-80px;left:-40px;animation:float3 20s var(--ease) infinite alternate;opacity:.35}
+  @keyframes float1{to{transform:translate(40px,60px) scale(1.15)}}
+  @keyframes float2{to{transform:translate(-50px,40px) scale(1.1)}}
+  @keyframes float3{to{transform:translate(60px,-40px) scale(1.2)}}
+  /* grain */
+  .grain{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.045;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+  /* ---- Scroll area ---- */
+  .screen{position:relative;z-index:2;flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
+    padding:0 18px calc(var(--tab-h) + 26px);scrollbar-width:none}
+  .screen::-webkit-scrollbar{display:none}
+  .screen.no-tab{padding-bottom:26px}
+
+  /* ---- Top bar ---- */
+  .topbar{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;
+    padding:calc(env(safe-area-inset-top) + 14px) 18px 10px}
+  .brand{display:flex;align-items:center;gap:9px;font-family:var(--font-display);font-weight:600;font-size:19px;letter-spacing:-.02em}
+  .brand .dot{width:26px;height:26px;border-radius:50%;background:var(--grad-aurora);box-shadow:var(--sh-glow)}
+  .topbar .actions{display:flex;gap:8px}
+  .icon-btn{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;background:var(--glass);
+    border:1px solid var(--line);backdrop-filter:blur(12px);transition:.2s var(--ease);color:var(--tx-dim)}
+  .icon-btn:active{transform:scale(.92);background:var(--bg-3)}
+  .sos{background:linear-gradient(135deg,#ff5e6c,#ff8a78);color:#fff;font-weight:800;font-size:12.5px;
+    width:auto;padding:0 14px;letter-spacing:.04em;box-shadow:0 8px 22px -8px rgba(255,94,108,.7);border:none}
+
+  /* ---- Typography helpers ---- */
+  h1,h2,h3{font-family:var(--font-display);font-weight:600;letter-spacing:-.02em;line-height:1.12}
+  .display{font-family:var(--font-display)}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--tx-faint)}
+  .dim{color:var(--tx-dim)}
+  .faint{color:var(--tx-faint)}
+
+  /* ---- Card ---- */
+  .card{background:var(--glass);border:1px solid var(--line);border-radius:var(--r-lg);backdrop-filter:blur(16px);
+    box-shadow:var(--sh-card);position:relative;overflow:hidden}
+  .card.pad{padding:18px}
+  .card-sheen::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
+    background:linear-gradient(140deg,rgba(255,255,255,.22),transparent 40%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+
+  /* ---- Buttons ---- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:var(--r-pill);
+    font-weight:700;font-size:15.5px;padding:15px 22px;transition:.22s var(--ease);width:100%}
+  .btn:active{transform:scale(.97)}
+  .btn-primary{background:var(--grad-aurora);color:#1a0f2a;box-shadow:0 14px 34px -14px rgba(181,156,255,.8)}
+  .btn-ghost{background:var(--glass);border:1px solid var(--line-2);color:var(--tx);backdrop-filter:blur(10px)}
+  .btn-soft{background:var(--bg-3);color:var(--tx)}
+  .btn-sm{padding:11px 16px;font-size:13.5px}
+
+  .chip{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:var(--r-pill);
+    background:var(--glass);border:1px solid var(--line);font-size:13.5px;font-weight:600;color:var(--tx-dim);
+    transition:.18s var(--ease);white-space:nowrap}
+  .chip:active{transform:scale(.94)}
+  .chip.on{background:var(--grad-lav);color:#1a0f2a;border-color:transparent;font-weight:700}
+
+  .row{display:flex;align-items:center;gap:12px}
+  .between{justify-content:space-between}
+  .wrap{flex-wrap:wrap}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+  .mt{margin-top:16px}.mt-s{margin-top:9px}.mt-l{margin-top:26px}
+  .mb{margin-bottom:14px}
+  .scroll-x{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px 0 6px;margin:0 -18px;padding-left:18px;padding-right:18px}
+  .scroll-x::-webkit-scrollbar{display:none}
+
+  /* fade/slide screen transition */
+  .screen-anim{animation:screenIn .42s var(--ease) both}
+  @keyframes screenIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .stagger>*{animation:rise .5s var(--ease) both}
+  .stagger>*:nth-child(1){animation-delay:.04s}
+  .stagger>*:nth-child(2){animation-delay:.10s}
+  .stagger>*:nth-child(3){animation-delay:.16s}
+  .stagger>*:nth-child(4){animation-delay:.22s}
+  .stagger>*:nth-child(5){animation-delay:.28s}
+  .stagger>*:nth-child(6){animation-delay:.34s}
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+  /* ---- Bottom tab bar ---- */
+  .tabbar{position:absolute;left:0;right:0;bottom:0;z-index:30;height:calc(var(--tab-h) + env(safe-area-inset-bottom));
+    padding-bottom:env(safe-area-inset-bottom);
+    display:flex;align-items:stretch;justify-content:space-around;
+    background:linear-gradient(to top,rgba(11,9,16,.96),rgba(11,9,16,.78));
+    backdrop-filter:blur(20px);border-top:1px solid var(--line)}
+  .tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+    color:var(--tx-faint);font-size:10.5px;font-weight:700;letter-spacing:.01em;transition:.2s var(--ease)}
+  .tab svg{width:23px;height:23px;transition:.25s var(--ease)}
+  .tab.on{color:var(--lav-soft)}
+  .tab.on svg{transform:translateY(-2px) scale(1.06);filter:drop-shadow(0 6px 10px rgba(181,156,255,.5))}
+  .tab.center{position:relative}
+  .tab.center .echo-orb{width:50px;height:50px;border-radius:50%;background:var(--grad-aurora);
+    display:grid;place-items:center;margin-top:-22px;box-shadow:0 10px 26px -6px rgba(181,156,255,.8),inset 0 0 18px rgba(255,255,255,.35);
+    border:3px solid var(--bg-1);animation:breathe 4.5s ease-in-out infinite}
+  @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+  .tab.center span{margin-top:2px}
+
+  /* ---- The Echo orb (companion mascot) ---- */
+  .orb-wrap{display:grid;place-items:center;position:relative}
+  .orb{width:120px;height:120px;border-radius:50%;position:relative;
+    background:radial-gradient(circle at 35% 30%,#fff,#cdb9ff 30%,#9a7bff 60%,#6a4fd0 100%);
+    box-shadow:0 0 60px -6px rgba(181,156,255,.65),inset -8px -10px 30px rgba(80,40,140,.55),inset 8px 8px 24px rgba(255,255,255,.5);
+    animation:breathe 5s ease-in-out infinite}
+  .orb::after{content:"";position:absolute;inset:-22px;border-radius:50%;
+    background:radial-gradient(circle,rgba(181,156,255,.35),transparent 70%);animation:pulse 5s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.25);opacity:.3}}
+  .orb.sm{width:46px;height:46px}
+  .orb.xs{width:34px;height:34px}
+  .orb.listening{animation:breathe 1.6s ease-in-out infinite}
+
+  /* ---- Mood / emotion selector ---- */
+  .mood-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+  .mood{aspect-ratio:1;border-radius:var(--r);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    background:var(--glass);border:1px solid var(--line);transition:.18s var(--ease);font-size:25px}
+  .mood span{font-size:9.5px;font-weight:700;color:var(--tx-faint)}
+  .mood:active{transform:scale(.9)}
+  .mood.on{border-color:transparent;transform:translateY(-3px);box-shadow:0 10px 22px -8px rgba(0,0,0,.6)}
+  .mood.on span{color:#1a0f2a}
+
+  /* intensity slider */
+  .slider{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:99px;
+    background:linear-gradient(90deg,var(--lav),var(--rose));outline:none;margin:8px 0}
+  .slider::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;
+    box-shadow:0 4px 14px rgba(0,0,0,.5);border:3px solid var(--lav);cursor:pointer}
+  .slider::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--lav);cursor:pointer}
+
+  /* ---- Chat ---- */
+  .chat-wrap{display:flex;flex-direction:column;height:100%}
+  .chat-scroll{flex:1;overflow-y:auto;padding:8px 18px 14px;scrollbar-width:none;display:flex;flex-direction:column;gap:14px}
+  .chat-scroll::-webkit-scrollbar{display:none}
+  .msg{max-width:84%;padding:13px 16px;border-radius:20px;font-size:15px;line-height:1.55;animation:rise .35s var(--ease) both;white-space:pre-wrap;word-wrap:break-word}
+  .msg.ai{align-self:flex-start;background:var(--glass);border:1px solid var(--line);border-bottom-left-radius:7px;backdrop-filter:blur(12px)}
+  .msg.me{align-self:flex-end;background:var(--grad-lav);color:#1a0f2a;border-bottom-right-radius:7px;font-weight:500}
+  .msg.ai .who{font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--lav-soft);margin-bottom:4px;display:flex;align-items:center;gap:6px}
+  .typing{align-self:flex-start;display:flex;gap:5px;padding:15px 18px;background:var(--glass);border:1px solid var(--line);border-radius:20px;border-bottom-left-radius:7px}
+  .typing i{width:8px;height:8px;border-radius:50%;background:var(--lav-soft);animation:blink 1.3s infinite}
+  .typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+  @keyframes blink{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
+  .suggest-row{display:flex;gap:8px;overflow-x:auto;padding:6px 18px 4px;scrollbar-width:none}
+  .suggest-row::-webkit-scrollbar{display:none}
+  .inbar{display:flex;gap:9px;align-items:flex-end;padding:10px 14px calc(env(safe-area-inset-bottom) + 12px);
+    border-top:1px solid var(--line);background:linear-gradient(to top,rgba(11,9,16,.98),rgba(11,9,16,.85));backdrop-filter:blur(18px)}
+  .inbar textarea{flex:1;resize:none;max-height:120px;background:var(--bg-2);border:1px solid var(--line-2);
+    border-radius:22px;padding:13px 16px;color:var(--tx);font-size:15px;line-height:1.4;outline:none}
+  .inbar textarea::placeholder{color:var(--tx-faint)}
+  .send{width:48px;height:48px;border-radius:50%;flex:none;background:var(--grad-aurora);color:#1a0f2a;display:grid;place-items:center;
+    box-shadow:0 8px 22px -8px rgba(181,156,255,.8);transition:.2s var(--ease)}
+  .send:active{transform:scale(.9)}
+  .send:disabled{opacity:.45}
+  .chat-action{margin-top:9px;display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:var(--r-pill);
+    background:rgba(125,226,195,.13);border:1px solid rgba(125,226,195,.3);color:var(--mint);font-size:13.5px;font-weight:700}
+
+  /* ---- Tool / module cards ---- */
+  .tool{padding:18px;border-radius:var(--r-lg);position:relative;overflow:hidden;border:1px solid var(--line);min-height:132px;
+    display:flex;flex-direction:column;justify-content:space-between;transition:.2s var(--ease)}
+  .tool:active{transform:scale(.97)}
+  .tool .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:23px}
+  .tool h3{font-size:16.5px;margin-top:auto}
+  .tool p{font-size:12px;color:var(--tx-faint);margin-top:2px;line-height:1.35}
+  .tool .gloss{position:absolute;width:130px;height:130px;border-radius:50%;filter:blur(34px);opacity:.5;top:-30px;right:-30px}
+  .t-cbt{background:linear-gradient(160deg,rgba(165,139,255,.16),var(--glass))}.t-cbt .ic{background:var(--grad-lav);color:#1a0f2a}.t-cbt .gloss{background:#a78bff}
+  .t-dbt{background:linear-gradient(160deg,rgba(125,226,195,.14),var(--glass))}.t-dbt .ic{background:var(--grad-mint);color:#093a2e}.t-dbt .gloss{background:#5fd6b5}
+  .t-ifs{background:linear-gradient(160deg,rgba(255,158,177,.15),var(--glass))}.t-ifs .ic{background:var(--grad-rose);color:#46101c}.t-ifs .gloss{background:#ff8fa6}
+  .t-breath{background:linear-gradient(160deg,rgba(143,208,255,.14),var(--glass))}.t-breath .ic{background:var(--grad-sky);color:#0b3550}.t-breath .gloss{background:#74c4ff}
+  .t-ground{background:linear-gradient(160deg,rgba(255,212,155,.14),var(--glass))}.t-ground .ic{background:linear-gradient(135deg,#ffcf8a,#ffe2b8);color:#5a3a10}.t-ground .gloss{background:#ffcf8a}
+  .t-grat{background:linear-gradient(160deg,rgba(255,255,255,.08),var(--glass))}.t-grat .ic{background:linear-gradient(135deg,#e7defc,#fff);color:#3a2d5c}.t-grat .gloss{background:#cdb9ff}
+
+  /* ---- Breathing exercise ---- */
+  .breath-stage{display:grid;place-items:center;height:62vh;position:relative}
+  .breath-circle{width:200px;height:200px;border-radius:50%;background:var(--grad-sky);display:grid;place-items:center;
+    box-shadow:0 0 80px -10px rgba(143,208,255,.7);transition:transform 4s ease-in-out;color:#06243a;font-weight:800;font-size:18px;text-align:center}
+  .breath-ring{position:absolute;width:200px;height:200px;border-radius:50%;border:2px solid rgba(143,208,255,.4)}
+
+  /* ---- Steps / guided flow ---- */
+  .step-dots{display:flex;gap:7px;justify-content:center;margin:4px 0 6px}
+  .step-dots i{width:8px;height:8px;border-radius:50%;background:var(--line-2);transition:.3s}
+  .step-dots i.on{background:var(--lav);width:22px}
+  .field{margin-top:14px}
+  .field label{display:block;font-size:13px;font-weight:700;color:var(--tx-dim);margin-bottom:7px}
+  .field textarea,.field input{width:100%;background:var(--bg-2);border:1px solid var(--line-2);border-radius:var(--r);
+    padding:14px;color:var(--tx);font-size:15px;outline:none;resize:vertical;transition:.2s}
+  .field textarea:focus,.field input:focus{border-color:var(--lav)}
+  .field textarea{min-height:96px}
+
+  /* distortion pills */
+  .pill-pick{display:flex;flex-wrap:wrap;gap:8px}
+  .pill-pick button{padding:10px 14px;border-radius:var(--r-pill);background:var(--bg-2);border:1px solid var(--line-2);
+    font-size:13px;font-weight:600;color:var(--tx-dim);transition:.16s}
+  .pill-pick button.on{background:var(--grad-lav);color:#1a0f2a;border-color:transparent;font-weight:700}
+
+  /* ---- Journal entries ---- */
+  .entry{padding:16px;border-radius:var(--r);background:var(--glass);border:1px solid var(--line);margin-bottom:12px}
+  .entry .meta{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--tx-faint);font-weight:600;margin-bottom:6px}
+  .entry .meta .em{font-size:17px}
+  .entry p{font-size:14px;color:var(--tx-dim);line-height:1.5;white-space:pre-wrap}
+
+  /* ---- Insights / stats ---- */
+  .stat{padding:16px;border-radius:var(--r);background:var(--glass);border:1px solid var(--line);text-align:center}
+  .stat .num{font-family:var(--font-display);font-size:30px;font-weight:600;background:var(--grad-aurora);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+  .stat .lbl{font-size:11px;color:var(--tx-faint);font-weight:700;margin-top:5px;letter-spacing:.02em}
+  .bars{display:flex;align-items:flex-end;gap:7px;height:120px;padding-top:10px}
+  .bars .b{flex:1;border-radius:8px 8px 4px 4px;background:var(--grad-lav);min-height:6px;transition:height .6s var(--ease);position:relative}
+  .bars .b .d{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-size:9.5px;color:var(--tx-faint);font-weight:700}
+
+  /* ---- Toggle ---- */
+  .toggle{width:48px;height:28px;border-radius:99px;background:var(--bg-4);position:relative;transition:.25s;flex:none}
+  .toggle.on{background:var(--lav)}
+  .toggle i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.25s var(--ease)}
+  .toggle.on i{left:23px}
+  .list-row{display:flex;align-items:center;gap:13px;padding:15px 4px;border-bottom:1px solid var(--line)}
+  .list-row:last-child{border-bottom:none}
+  .list-row .ic{width:38px;height:38px;border-radius:11px;background:var(--bg-3);display:grid;place-items:center;color:var(--lav-soft);flex:none}
+
+  /* ---- Modal / sheet ---- */
+  .overlay{position:absolute;inset:0;z-index:60;background:rgba(5,3,9,.6);backdrop-filter:blur(6px);display:flex;align-items:flex-end;
+    animation:fadeIn .25s ease both}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .sheet{width:100%;background:var(--bg-2);border-radius:28px 28px 0 0;border-top:1px solid var(--line-2);
+    padding:10px 20px calc(env(safe-area-inset-bottom) + 24px);max-height:88%;overflow-y:auto;animation:sheetUp .4s var(--ease) both;scrollbar-width:none}
+  .sheet::-webkit-scrollbar{display:none}
+  @keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
+  .grab{width:42px;height:5px;border-radius:99px;background:var(--line-2);margin:6px auto 14px}
+
+  /* ---- SOS screen ---- */
+  .sos-screen{background:linear-gradient(165deg,#241016,#120b16)}
+  .sos-card{padding:18px;border-radius:var(--r-lg);background:rgba(255,122,133,.1);border:1px solid rgba(255,122,133,.3)}
+  .call-btn{display:flex;align-items:center;gap:14px;padding:17px 18px;border-radius:var(--r);margin-top:12px;
+    background:var(--glass);border:1px solid var(--line-2);transition:.2s}
+  .call-btn:active{transform:scale(.98)}
+  .call-btn .ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff}
+
+  /* ---- Onboarding ---- */
+  .onb{position:absolute;inset:0;z-index:80;background:radial-gradient(900px 600px at 50% 0%,#1c1233,#0b0910 60%);
+    display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 30px) 26px calc(env(safe-area-inset-bottom) + 28px)}
+  .onb-body{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;align-items:center}
+  .onb h1{font-size:33px;margin-top:26px;line-height:1.1}
+  .onb p{color:var(--tx-dim);font-size:15.5px;margin-top:14px;max-width:330px;line-height:1.55}
+
+  /* splash */
+  #splash{position:absolute;inset:0;z-index:200;background:var(--bg-0);display:grid;place-items:center;transition:opacity .6s ease}
+  #splash.hide{opacity:0;pointer-events:none}
+
+  .center-col{display:flex;flex-direction:column;align-items:center}
+  .badge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:var(--glass);border:1px solid var(--line);font-size:11.5px;font-weight:700;color:var(--tx-dim)}
+  .divider{height:1px;background:var(--line);margin:18px 0}
+  .note{font-size:12px;color:var(--tx-faint);line-height:1.5}
+  .link{color:var(--lav-soft);font-weight:700}
+  </style>
+</head>
+<body>
+  <div id="splash">
+    <div class="center-col">
+      <div class="orb" style="width:96px;height:96px"></div>
+      <div style="font-family:var(--font-display);font-size:26px;font-weight:600;margin-top:26px;letter-spacing:-.02em">EchoMind</div>
+      <div class="faint" style="font-size:13px;margin-top:6px">Hissiyotlaringiz uchun xavfsiz makon</div>
+    </div>
+  </div>
+
+  <div id="app">
+    <div class="aurora"><b></b><b></b><b></b></div>
+    <div class="grain"></div>
+    <div id="root"></div>
+    <div id="modal-root"></div>
+    <div id="onb-root"></div>
+  </div>
+
+  <script>
+/* =====================================================================
+   EchoMind app logic — vanilla JS, single file, offline-first.
+   ===================================================================== */
+"use strict";
+
+/* ---------- Safe storage (localStorage + in-memory fallback) ---------- */
+const Store = (() => {
+  let mem = {};
+  let ok = true;
+  try { localStorage.setItem("__t", "1"); localStorage.removeItem("__t"); }
+  catch (e) { ok = false; }
+  return {
+    get(k, d) {
+      try { const v = ok ? localStorage.getItem(k) : mem[k]; return v == null ? d : JSON.parse(v); }
+      catch (e) { return d; }
+    },
+    set(k, v) {
+      try { const s = JSON.stringify(v); if (ok) localStorage.setItem(k, s); else mem[k] = s; }
+      catch (e) { mem[k] = JSON.stringify(v); }
+    },
+    del(k) { try { ok ? localStorage.removeItem(k) : delete mem[k]; } catch (e) {} }
+  };
+})();
+
+/* ---------- State ---------- */
+const KEY = "echomind.v1";
+const defaults = {
+  onboarded: false,
+  name: "",
+  moods: [],      // {t, mood(1-5), tags:[], intensity, note}
+  journal: [],    // {t, text, mood}
+  chat: [],       // {role:'ai'|'me', text, t}
+  stats: { streak: 0, lastActive: null, sessions: 0, exercises: 0 },
+  settings: { motion: true, sound: true }
+};
+let S = Object.assign({}, defaults, Store.get(KEY, {}));
+S.stats = Object.assign({}, defaults.stats, S.stats || {});
+S.settings = Object.assign({}, defaults.settings, S.settings || {});
+function save() { Store.set(KEY, S); }
+
+/* ---------- Utils ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const root = document.getElementById("root");
+const modalRoot = document.getElementById("modal-root");
+const onbRoot = document.getElementById("onb-root");
+const now = () => Date.now();
+const uid = () => Math.random().toString(36).slice(2, 9);
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function haptic(ms = 12) { try { if (S.settings.sound && navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
+function greet() { const h = new Date().getHours(); if (h < 5) return "Tungi tinchlik"; if (h < 12) return "Xayrli tong"; if (h < 17) return "Xayrli kun"; if (h < 22) return "Xayrli kech"; return "Tungi tinchlik"; }
+function dayKey(t) { const d = new Date(t); return d.getFullYear() + "-" + d.getMonth() + "-" + d.getDate(); }
+function fmtDate(t) {
+  const d = new Date(t), n = new Date();
+  const sameDay = d.toDateString() === n.toDateString();
+  const yest = new Date(n.getTime() - 864e5).toDateString() === d.toDateString();
+  const time = d.getHours().toString().padStart(2, "0") + ":" + d.getMinutes().toString().padStart(2, "0");
+  if (sameDay) return "Bugun, " + time;
+  if (yest) return "Kecha, " + time;
+  const mo = ["Yan", "Fev", "Mar", "Apr", "May", "Iyn", "Iyl", "Avg", "Sen", "Okt", "Noy", "Dek"];
+  return d.getDate() + " " + mo[d.getMonth()] + ", " + time;
+}
+
+/* update daily streak when user is active */
+function touchStreak() {
+  const today = dayKey(now());
+  const last = S.stats.lastActive;
+  if (last === today) return;
+  if (last === dayKey(now() - 864e5)) S.stats.streak += 1;
+  else S.stats.streak = 1;
+  S.stats.lastActive = today;
+  save();
+}
+
+/* ---------- Icons (inline SVG) ---------- */
+const stroke = 'fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"';
+const I = {
+  home: `<svg viewBox="0 0 24 24" ${stroke}><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9.5 21v-6h5v6"/></svg>`,
+  chat: `<svg viewBox="0 0 24 24" ${stroke}><path d="M21 11.5a8.4 8.4 0 0 1-12 7.6L3 21l1.9-5.5A8.5 8.5 0 1 1 21 11.5Z"/></svg>`,
+  tools: `<svg viewBox="0 0 24 24" ${stroke}><path d="M12 3v2.5M12 18.5V21M21 12h-2.5M5.5 12H3M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8M18.4 18.4l-1.8-1.8M7.4 7.4 5.6 5.6"/><circle cx="12" cy="12" r="3.3"/></svg>`,
+  journal: `<svg viewBox="0 0 24 24" ${stroke}><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H18a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6.5A1.5 1.5 0 0 1 5 19.5Z"/><path d="M5 17.5h14M9 7.5h6M9 11h6"/></svg>`,
+  user: `<svg viewBox="0 0 24 24" ${stroke}><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.7-3.7 3.6-5.5 7-5.5s6.3 1.8 7 5.5"/></svg>`,
+  send: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 20 4l-3.5 16-4.5-6L4 12Z"/></svg>`,
+  back: `<svg viewBox="0 0 24 24" ${stroke}><path d="M15 5l-7 7 7 7"/></svg>`,
+  settings: `<svg viewBox="0 0 24 24" ${stroke}><circle cx="12" cy="12" r="3"/><path d="M19.4 13a7.6 7.6 0 0 0 0-2l1.7-1.3-1.7-3-2 .8a7.5 7.5 0 0 0-1.7-1l-.3-2.1H9.6l-.3 2.1a7.5 7.5 0 0 0-1.7 1l-2-.8-1.7 3L5.6 11a7.6 7.6 0 0 0 0 2l-1.7 1.3 1.7 3 2-.8a7.5 7.5 0 0 0 1.7 1l.3 2.1h4.8l.3-2.1a7.5 7.5 0 0 0 1.7-1l2 .8 1.7-3Z"/></svg>`,
+  shield: `<svg viewBox="0 0 24 24" ${stroke}><path d="M12 3l7 2.5v6c0 4.6-3 8-7 9.5-4-1.5-7-4.9-7-9.5v-6Z"/><path d="m9 12 2 2 4-4"/></svg>`,
+  phone: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.3 1Z"/></svg>`,
+  chevron: `<svg viewBox="0 0 24 24" ${stroke}><path d="m9 6 6 6-6 6"/></svg>`,
+  spark: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l1.8 5.7L19.5 10l-5.7 1.8L12 17.5l-1.8-5.7L4.5 10l5.7-1.8Z"/></svg>`,
+  heart: `<svg viewBox="0 0 24 24" ${stroke}><path d="M12 20s-7-4.5-9.2-9C1.3 7.7 3 5 6 5c1.9 0 3.2 1.1 4 2.3C10.8 6.1 12.1 5 14 5c3 0 4.7 2.7 3.2 6-2.2 4.5-9.2 9-9.2 9Z"/></svg>`,
+  plus: `<svg viewBox="0 0 24 24" ${stroke}><path d="M12 5v14M5 12h14"/></svg>`,
+  check: `<svg viewBox="0 0 24 24" ${stroke}><path d="m5 13 4 4L19 7"/></svg>`,
+  trash: `<svg viewBox="0 0 24 24" ${stroke}><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/></svg>`,
+  export: `<svg viewBox="0 0 24 24" ${stroke}><path d="M12 15V3m0 0 4 4m-4-4L8 7M5 15v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4"/></svg>`,
+  bell: `<svg viewBox="0 0 24 24" ${stroke}><path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6M10.5 20a2 2 0 0 0 3 0"/></svg>`,
+};
+
+/* ---------- Emotions ---------- */
+const MOODS = [
+  { v: 1, e: "😣", l: "Juda yomon", c: "#FF7A85" },
+  { v: 2, e: "🙁", l: "Yomon", c: "#FFA36E" },
+  { v: 3, e: "😐", l: "O\u02bbrtacha", c: "#FFD49B" },
+  { v: 4, e: "🙂", l: "Yaxshi", c: "#9FE3A6" },
+  { v: 5, e: "😄", l: "Ajoyib", c: "#7DE2C3" },
+];
+const EMOS = ["Xavotir", "Stress", "G\u02bbamginlik", "Jahl", "Yolg\u02bbizlik", "Charchoq", "Qo\u02bbrquv", "Uyat", "Aybdorlik", "Xotirjamlik", "Umid", "Quvonch", "Minnatdorlik", "Bo\u02bbshashganlik"];
+const moodByV = v => MOODS.find(m => m.v === v) || MOODS[2];
+
+/* =====================================================================
+   AI COMPANION ENGINE  (rule-based, empathetic, technique-aware)
+   ===================================================================== */
+const Echo = (() => {
+  const norm = s => s.toLowerCase().replace(/[\u02bb\u2018\u2019`']/g, "'").replace(/\s+/g, " ").trim();
+  const has = (t, arr) => arr.some(w => t.includes(w));
+
+  const CRISIS = ["o'zimni o'ldir", "ozimni oldir", "o'z joniga", "oz joniga", "jonimga qasd", "o'lgim kel", "olgim kel", "o'lib qo", "olib qo", "yashagim kelmay", "yashashni xohlama", "yashashni hohlama", "kerakmasman bu dunyo", "hammasi tugasin", "barchasi tugasin", "yo'q bo'lib ket", "kill myself", "end my life", "suicide", "want to die", "dom oz", "o'zimga zarar", "ozimga zarar", "tomir", "yashagim yo'q"];
+
+  const THEMES = {
+    anxiety: { k: ["xavotir", "tashvish", "bezovta", "qo'rq", "qorq", "panik", "yuragim", "nafasim", "anxiety", "asabiy", "vahima", "qaltira", "hayajonla"], a: "breath" },
+    sadness: { k: ["g'amgin", "gamgin", "xafa", "yig'la", "yigla", "tushkun", "bo'shliq", "umidsiz", "depress", "ko'nglim og'ir", "konglim ogir", "yomon his", "ich-ichim", "sad", "qayg'u", "qaygu"], a: "journal" },
+    anger: { k: ["jahl", "g'azab", "gazab", "achchiq", "asabim", "yomon ko'r", "nafrat", "g'ijin", "jonimga teg", "portla"], a: "ground" },
+    overwhelm: { k: ["stress", "charcha", "ko'p ish", "imtihon", "diplom", "ulgurmay", "bosim", "bandman", "horg'in", "horgin", "toliq", "ko'tarolmay", "kotarolmay", "bo'g'il", "bogil"], a: "breath" },
+    sleep: { k: ["uxlay olmay", "uyqu", "uyqusiz", "tun bo'yi", "tun boyi", "uyqum yo'q", "kechagacha"], a: "breath" },
+    selfworth: { k: ["yaramay", "befoyda", "ahmoq", "yomon odam", "kerak emasman", "qadrsiz", "uddalay olmay", "men yomonman", "o'zimni yomon", "ozimni yomon", "muvaffaqiyatsiz"], a: "cbt" },
+    relationship: { k: ["do'st", "dost", "oila", "ota", "ona", "yigit", "qiz", "sevgi", "ajrash", "janjal", "tashlab ket", "xiyonat", "urish", "muloqot"], a: "ifs" },
+    lonely: { k: ["yolg'iz", "yolgiz", "hech kim", "yakka", "tashlandiq", "kerakmasman", "tushunmay"], a: "journal" },
+    positive: { k: ["yaxshiman", "minnatdor", "xursand", "baxtli", "zo'r", "zor bo'l", "ajoyib", "rahmat", "quvonch", "yengil tort"], a: null },
+    greeting: { k: ["salom", "assalom", "hello", "hayrli", "qalaysan", "qalaysiz", "yaxshimisiz", "ishlar qalay"], a: null }
+  };
+
+  const R = {
+    greeting: [
+      "Salom 🌙 Men shu yerdaman. Bugun yuragingda nima bor — birga ko\u02bbrib chiqamizmi?",
+      "Salom! Seni ko\u02bbrganimdan xursandman. Hozir o\u02bbzingni qanday his qilyapsan?",
+      "Assalom 💜 Bu yer — faqat sen uchun. Xohlasang, kayfiyating haqida gaplashamiz."
+    ],
+    anxiety: [
+      "Xavotir og\u02bbir tuyg\u02bbu — tanang sezgir holatda. Buni his qilayotganing tabiiy.\n\nHozir nima eng ko\u02bbp bezovta qilyapti?",
+      "Eshityapman. Xavotir paytida fikrlar tezlashadi. Keling, biroz sekinlashtiramiz.\n\nBir narsa ayt: shu daqiqada eng yomon bo\u02bblishi mumkin bo\u02bblgan narsa nima — va u qanchalik ehtimoliy?",
+      "Tashvish chin tuyg\u02bbu, lekin u kelajakni o\u02bbylab paydo bo\u02bbladi. Hozir, shu lahzada — sen xavfsizsan.\n\nKichik bir nafas mashqi qilib ko\u02bbrasanmi?"
+    ],
+    sadness: [
+      "G\u02bbamgin bo\u02bblish — zaiflik emas. Ko\u02bbnglingdagini menga aytishing mumkin, men shoshmayman.\n\nBu hissiyot qachondan beri seni o\u02bbrab oldi?",
+      "Ba\u02bbzida ichda og\u02bbirlik bo\u02bbladi, sababini ham bilmaymiz. Sen yolg\u02bbiz emassan.\n\nAgar bu og\u02bbirlikning ovozi bo\u02bblsa, u senga nima deyayotgan bo\u02bblardi?",
+      "Sen bu yuking bilan kelganing uchun rahmat. Buni baham ko\u02bbrish o\u02bbzi jasorat.\n\nBugun, kichik bo\u02bblsa ham, biror narsa seni bir lahza yengillashtirdimi?"
+    ],
+    anger: [
+      "Jahl ko\u02bbpincha boshqa tuyg\u02bbu — xafagarchilik yoki adolatsizlikning qalqoni. Buni his qilishingga to\u02bbla haqing bor.\n\nShu g\u02bbazabning ostida yana qanday tuyg\u02bbu yashiringan bo\u02bblishi mumkin?",
+      "Bu kuchli tuyg\u02bbu, tanada ham seziladi. Keling, uni xavfsiz chiqaramiz.\n\nNima sodir bo\u02bbldi? Boshidan ayt — men shoshmayman.",
+      "Jahling chiqqaniga o\u02bbzingni ayblama. Tuyg\u02bbular yomon emas — ular xabar.\n\nHozir tanangda eng zo\u02bbr qaerda sezilyapti? Mushtmi, jag\u02bbmi, ko\u02bbkrakmi?"
+    ],
+    overwhelm: [
+      "Hammasi bir vaqtda bostirib kelganday, shundaymi? Bunday paytda miya \u201chamma narsa\u201d deb baqiradi.\n\nKeling, faqat bittasini tanlaymiz: hozir eng og\u02bbir bosayotgani nima?",
+      "Charchoq va bosim — bu sen kuchsizliging emas, balki ko\u02bbp ko\u02bbtarayotganing belgisi.\n\nRo\u02bbyxat qilaylik: shu hafta yelkangda nima turibdi? Birga ajratamiz.",
+      "Bir nafas. Sen hamma narsani bir kunda hal qilishing shart emas.\n\nKichik qadam bo\u02bblsa — keyingi 10 daqiqada qilsa bo\u02bbladigan eng kichik ish nima?"
+    ],
+    sleep: [
+      "Uyqu qochsa, miya tinmaydi — fikrlar aylanaveradi. Bu juda charchatadi.\n\nYotishdan oldin fikrlaring ko\u02bbproq o\u02bbtmish haqidami yoki ertangi kun haqidami?",
+      "Tunlari og\u02bbir bo\u02bblishi mumkin. Sen yolg\u02bbiz emassan, men shu yerdaman.\n\n4-7-8 nafas mashqi tanani uxlashga tayyorlaydi — sinab ko\u02bbramizmi?"
+    ],
+    selfworth: [
+      "To\u02bbxta — bu o\u02bbzing haqingdagi fikr, fakt emas. Miya ba\u02bbzan eng qattiq tanqidchiga aylanadi.\n\nShu fikrni eng yaqin do\u02bbsting aytganida, sen unga nima derding?",
+      "Sen bu so\u02bbzlarga loyiq emassan. Keling, bu fikrni biroz tekshiramiz.\n\n\u201cMen yaramayman\u201d degan fikrga qarshi turadigan bitta dalil bormi — kichik bo\u02bblsa ham?",
+      "Ichingdagi tanqidchi balandroq gapiryapti bugun. Lekin u sen emas.\n\nFikr kundaligini birga to\u02bbldiramizmi? U bu fikrni yumshatishga yordam beradi."
+    ],
+    relationship: [
+      "Munosabatlar yuragimizga eng yaqin joydan tegadi. Shuning uchun og\u02bbriq ham kuchli.\n\nNima bo\u02bbldi? Sen tomondan vaziyat qanday ko\u02bbrinadi?",
+      "Bu og\u02bbriqli bo\u02bblsa kerak. Senga nima kerakligini bilishing — kuch belgisi.\n\nShu insondan senga eng kerak bo\u02bblgan narsa nima edi?"
+    ],
+    lonely: [
+      "Yolg\u02bbizlik — eng og\u02bbir tuyg\u02bbulardan biri, ayniqsa atrofda odam bo\u02bblsa ham seziladi.\n\nShu paytda eng ko\u02bbp nimani — yoki kimni — sog\u02bbinayapsan?",
+      "Men shu yerdaman, va bu his haqiqiy. Sen ko\u02bbrinmas emassan.\n\nOxirgi marta kimdir bilan o\u02bbzingni bog\u02bblangandek his qilganing qachon edi?"
+    ],
+    positive: [
+      "Buni eshitganimdan chin dildan xursandman 💜 Yaxshi lahzalarni sezish ham mahorat.\n\nBugun shu yaxshilikka nima sabab bo\u02bbldi, deb o\u02bbylaysan?",
+      "Bu ajoyib! Kel, shu tuyg\u02bbuni biroz ushlab turamiz.\n\nShu daqiqani eslab qolish uchun, uni bir jumlada qanday ta\u02bbriflaysan?"
+    ],
+    fallback: [
+      "Eshityapman. Davom et — men shu yerdaman va shoshmayman.\n\nShu his hozir tanangning qaeridadir seziladimi?",
+      "Bu muhim. Menga ko\u02bbproq aytib bera olasanmi — bu qachondan boshlandi?",
+      "Rahmat, ishonib aytganing uchun. Keling, biroz chuqurroq kiramiz.\n\nAgar shu holatga bitta nom bersang, u qanday bo\u02bblardi?",
+      "Men senikiman bu suhbatda. O\u02bbylaganingni shundayligicha ayt.\n\nHozir senga eng kerak narsa nima — tushunilishmi, maslahat, yoki shunchaki gapirib olishmi?"
+    ]
+  };
+
+  const ACT = {
+    breath: { label: "Nafas mashqini boshlash", go: "breath" },
+    journal: { label: "Kundalikka yozish", go: "journal" },
+    ground: { label: "5-4-3-2-1 yerga qaytish", go: "ground" },
+    cbt: { label: "Fikr kundaligini ochish", go: "cbt" },
+    ifs: { label: "Qismlar bilan ishlash", go: "ifs" }
+  };
+
+  let lastIdx = {};
+  function pick(arr, key) {
+    if (arr.length === 1) return arr[0];
+    let i, guard = 0;
+    do { i = Math.floor(Math.random() * arr.length); guard++; } while (i === lastIdx[key] && guard < 8);
+    lastIdx[key] = i;
+    return arr[i];
+  }
+
+  function detect(text) {
+    const t = norm(text);
+    if (has(t, CRISIS)) return { theme: "crisis" };
+    let best = null, score = 0;
+    for (const name in THEMES) {
+      const c = THEMES[name].k.reduce((n, w) => n + (t.includes(w) ? 1 : 0), 0);
+      if (c > score) { score = c; best = name; }
+    }
+    return { theme: score > 0 ? best : "fallback", action: best ? THEMES[best].a : null };
+  }
+
+  function reply(text) {
+    const d = detect(text);
+    if (d.theme === "crisis") {
+      return {
+        crisis: true,
+        text: "Aytganing men uchun juda muhim, va men buni jiddiy qabul qilyapman. Sen shu og\u02bbriqni yolg\u02bbiz ko\u02bbtarishing shart emas. 💜\n\nHozir og\u02bbir bo\u02bblsa ham, bu his o\u02bbtadi — lekin shu daqiqada senga jonli yordam kerak. Iltimos, ishonadigan birovga gapir yoki favqulodda yordamga murojaat qil.\n\nMen ham shu yerdaman va seni tashlab qo\u02bbymayman.",
+        actionBtn: { label: "Tezkor yordam (SOS)", go: "sos" }
+      };
+    }
+    const txt = pick(R[d.theme] || R.fallback, d.theme);
+    let actionBtn = null;
+    if (d.action && Math.random() > 0.35) actionBtn = { label: ACT[d.action].label, go: ACT[d.action].go };
+    return { text: txt, actionBtn };
+  }
+
+  function openers() {
+    return ["Bugun bezovtaman", "Kayfiyatim yo\u02bbq", "Stress bosyapti", "Uxlay olmayapman", "Yolg\u02bbiz his qilyapman", "Hammasi yaxshi 🙂"];
+  }
+  return { reply, openers };
+})();
+/* =====================================================================
+   NAVIGATION + RENDER
+   ===================================================================== */
+let view = "home";
+const TABVIEWS = ["home", "tools", "journal", "profile"];
+
+function setView(v) { haptic(10); view = v; window.scrollTo(0, 0); render(); }
+
+function tbMain() {
+  return `<div class="topbar">
+    <div class="brand"><span class="dot"></span>EchoMind</div>
+    <div class="actions">
+      <button class="icon-btn sos" onclick="setView('sos')">SOS</button>
+    </div>
+  </div>`;
+}
+function tbBack(title, sos = true) {
+  return `<div class="topbar">
+    <button class="icon-btn" onclick="goBack()">${I.back}</button>
+    <div class="display" style="font-size:17px;font-weight:600">${title}</div>
+    ${sos ? `<button class="icon-btn sos" onclick="setView('sos')">SOS</button>` : `<div style="width:40px"></div>`}
+  </div>`;
+}
+let backTo = "home";
+function goBack() { haptic(8); view = backTo; backTo = "home"; render(); }
+function openTool(v) { backTo = (view === "chat" || view === "home") ? view : "tools"; setView(v); }
+
+function TabBar() {
+  const tab = (id, label, icon) => `<button class="tab ${view === id ? "on" : ""}" onclick="setView('${id}')">${icon}<span>${label}</span></button>`;
+  return `<nav class="tabbar">
+    ${tab("home", "Asosiy", I.home)}
+    ${tab("tools", "Mashqlar", I.tools)}
+    <button class="tab center" onclick="setView('chat')"><span class="echo-orb"></span><span>Echo</span></button>
+    ${tab("journal", "Kundalik", I.journal)}
+    ${tab("profile", "Profil", I.user)}
+  </nav>`;
+}
+
+function render() {
+  if (view === "chat") { renderChat(); return; }
+  const showTabs = TABVIEWS.includes(view);
+  let top = "", body = "";
+  switch (view) {
+    case "home": top = tbMain(); body = Home(); break;
+    case "tools": top = tbMain(); body = Tools(); break;
+    case "journal": top = tbMain(); body = Journal(); break;
+    case "profile": top = tbMain(); body = Profile(); break;
+    case "sos": top = tbBack("Tezkor yordam", false); body = SOS(); break;
+    case "breath": top = tbBack("Nafas mashqi"); body = ""; break;
+    case "cbt": top = tbBack("Fikr kundaligi"); body = CBT(); break;
+    case "dbt": top = tbBack("DBT ko\u02bbnikmalari"); body = DBT(); break;
+    case "ifs": top = tbBack("Qismlar bilan ishlash"); body = IFS(); break;
+    case "ground": top = tbBack("Yerga qaytish"); body = Ground(); break;
+    case "grat": top = tbBack("Minnatdorlik"); body = Grat(); break;
+    default: top = tbMain(); body = Home();
+  }
+  root.innerHTML = top + `<div class="screen screen-anim ${showTabs ? "" : "no-tab"}" id="screen">${body}</div>` + (showTabs ? TabBar() : "");
+  if (view === "breath") mountBreath();
+  if (view === "home" || view === "profile") touchStreak();
+}
+
+/* ---------- Toast ---------- */
+function toast(msg) {
+  const t = document.createElement("div");
+  t.textContent = msg;
+  t.style.cssText = "position:absolute;left:50%;bottom:calc(var(--tab-h) + 30px);transform:translateX(-50%);z-index:90;background:var(--bg-4);color:var(--tx);padding:12px 18px;border-radius:99px;font-size:13.5px;font-weight:600;box-shadow:var(--sh-card);border:1px solid var(--line-2);animation:rise .3s var(--ease) both;max-width:90%;text-align:center";
+  document.getElementById("app").appendChild(t);
+  setTimeout(() => { t.style.transition = "opacity .4s,transform .4s"; t.style.opacity = "0"; t.style.transform = "translateX(-50%) translateY(10px)"; }, 2200);
+  setTimeout(() => t.remove(), 2700);
+}
+
+/* =====================================================================
+   HOME
+   ===================================================================== */
+const TIPS = [
+  { go: "breath", t: "Bugun 1 daqiqa nafas oling", d: "Asab tizimini tinchlantiring", cls: "t-breath", ic: "🫁" },
+  { go: "cbt", t: "Bir fikrni tekshirib ko\u02bbring", d: "CBT: salbiy fikrni qayta ko\u02bbring", cls: "t-cbt", ic: "🧠" },
+  { go: "grat", t: "3 ta minnatdorlik yozing", d: "Kayfiyatni ko\u02bbtaradigan oddiy odat", cls: "t-grat", ic: "✨" },
+  { go: "ground", t: "5-4-3-2-1 bilan yerga qayting", d: "Xavotirni kamaytiruvchi mashq", cls: "t-ground", ic: "🌿" },
+];
+
+function Home() {
+  const today = dayKey(now());
+  const checked = S.moods.find(m => dayKey(m.t) === today);
+  const tip = TIPS[new Date().getDate() % TIPS.length];
+  const nm = S.name ? ", " + esc(S.name) : "";
+  return `<div class="stagger">
+    <div style="padding:6px 2px 2px">
+      <div class="eyebrow">${new Date().toLocaleDateString("uz", { weekday: "long", day: "numeric", month: "long" })}</div>
+      <h1 style="font-size:30px;margin-top:8px">${greet()}${nm} 🌙</h1>
+    </div>
+
+    ${checked ? `
+    <div class="card card-sheen pad mt row between" onclick="openMoodSheet()">
+      <div class="row" style="gap:14px">
+        <div style="font-size:34px">${checked.e || moodByV(checked.mood).e}</div>
+        <div>
+          <div style="font-weight:700;font-size:15px">Bugungi kayfiyat: ${moodByV(checked.mood).l}</div>
+          <div class="faint" style="font-size:12.5px;margin-top:2px">${(checked.tags || []).slice(0, 3).join(" · ") || "Yangilash uchun bosing"}</div>
+        </div>
+      </div>${I.chevron}
+    </div>` : `
+    <div class="card card-sheen pad mt">
+      <div class="row between"><div style="font-weight:700;font-size:15.5px">Bugun o\u02bbzingni qanday his qilyapsan?</div></div>
+      <div class="mood-grid mt-s">
+        ${MOODS.map(m => `<button class="mood" onclick="quickMood(${m.v})" style="--mc:${m.c}"><span style="font-size:26px">${m.e}</span></button>`).join("")}
+      </div>
+    </div>`}
+
+    <div class="card card-sheen mt" style="padding:20px;background:linear-gradient(150deg,rgba(165,139,255,.2),var(--glass))" onclick="setView('chat')">
+      <div class="row" style="gap:16px">
+        <div class="orb sm"></div>
+        <div style="flex:1">
+          <div style="font-family:var(--font-display);font-size:19px;font-weight:600">Echo bilan suhbatlash</div>
+          <div class="dim" style="font-size:13px;margin-top:3px">Yuragingdagini ayt — men tinglashga shu yerdaman 💜</div>
+        </div>
+        ${I.chevron}
+      </div>
+    </div>
+
+    <div class="grid2 mt" style="grid-template-columns:repeat(3,1fr)">
+      <div class="stat"><div class="num">${S.stats.streak}</div><div class="lbl">KUNLIK SERIYA</div></div>
+      <div class="stat"><div class="num">${S.stats.sessions}</div><div class="lbl">SUHBATLAR</div></div>
+      <div class="stat"><div class="num">${S.stats.exercises}</div><div class="lbl">MASHQLAR</div></div>
+    </div>
+
+    <div class="row between mt-l mb"><h2 style="font-size:19px">Bugungi tavsiya</h2></div>
+    <div class="tool ${tip.cls}" onclick="openTool('${tip.go}')">
+      <div class="gloss"></div>
+      <div class="row between"><div class="ic">${tip.ic}</div><div class="badge">${I.spark} Tavsiya</div></div>
+      <div><h3>${tip.t}</h3><p>${tip.d}</p></div>
+    </div>
+
+    <div class="row between mt-l mb"><h2 style="font-size:19px">Tezkor mashqlar</h2><span class="link" style="font-size:13px" onclick="setView('tools')">Hammasi</span></div>
+    <div class="scroll-x">
+      ${quickTool("breath", "🫁", "Nafas", "t-breath")}
+      ${quickTool("cbt", "🧠", "CBT", "t-cbt")}
+      ${quickTool("dbt", "💎", "DBT", "t-dbt")}
+      ${quickTool("ifs", "🪞", "IFS", "t-ifs")}
+      ${quickTool("ground", "🌿", "Yerga qaytish", "t-ground")}
+    </div>
+  </div>`;
+}
+function quickTool(go, ic, label, cls) {
+  return `<button class="tool ${cls}" style="min-width:128px;min-height:120px;flex:none" onclick="openTool('${go}')"><div class="gloss"></div><div class="ic">${ic}</div><h3 style="font-size:15px">${label}</h3></button>`;
+}
+function quickMood(v) { draft = { mood: v, tags: [], intensity: 5, note: "" }; openMoodSheet(); }
+
+/* =====================================================================
+   MOOD CHECK-IN SHEET
+   ===================================================================== */
+let draft = { mood: null, tags: [], intensity: 5, note: "" };
+function openMoodSheet() {
+  haptic();
+  const body = `
+    <div class="grab"></div>
+    <h2 style="font-size:23px;text-align:center">Hozir o\u02bbzingni qanday his qilyapsan?</h2>
+    <p class="faint" style="text-align:center;font-size:13px;margin-top:6px">Bu faqat sen uchun. To\u02bbg\u02bbri yoki noto\u02bbg\u02bbri javob yo\u02bbq.</p>
+    <div class="mood-grid mt-l" id="ms-moods">
+      ${MOODS.map(m => `<button class="mood ${draft.mood === m.v ? "on" : ""}" data-v="${m.v}" onclick="pickMood(${m.v})" style="${draft.mood === m.v ? `background:${m.c};` : ""}"><span style="font-size:26px">${m.e}</span><span>${m.l}</span></button>`).join("")}
+    </div>
+    <div class="field"><label>Qaysi hislar bor? (bir nechta tanlash mumkin)</label>
+      <div class="pill-pick" id="ms-emos">
+        ${EMOS.map((e, i) => `<button class="${draft.tags.includes(e) ? "on" : ""}" data-i="${i}" onclick="toggleEmo(${i})">${e}</button>`).join("")}
+      </div>
+    </div>
+    <div class="field"><label>Qanchalik kuchli? <span class="faint" id="ms-int">${draft.intensity}/10</span></label>
+      <input class="slider" type="range" min="1" max="10" value="${draft.intensity}" oninput="setIntensity(this.value)">
+    </div>
+    <div class="field"><label>Nimadir qo\u02bbshmoqchimisan? (ixtiyoriy)</label>
+      <textarea id="ms-note" placeholder="Bugun shunday his qilyapman, chunki...">${esc(draft.note)}</textarea>
+    </div>
+    <button class="btn btn-primary mt-l" onclick="saveMood()">${I.check} Saqlash</button>
+  `;
+  openSheet(body);
+}
+function pickMood(v) {
+  haptic();
+  draft.mood = v;
+  document.querySelectorAll("#ms-moods .mood").forEach(b => {
+    const on = +b.dataset.v === v; b.classList.toggle("on", on);
+    b.style.background = on ? moodByV(v).c : "";
+  });
+}
+function toggleEmo(i) {
+  haptic(8);
+  const e = EMOS[i], k = draft.tags.indexOf(e);
+  if (k >= 0) draft.tags.splice(k, 1); else draft.tags.push(e);
+  const btn = document.querySelector(`#ms-emos button[data-i="${i}"]`);
+  if (btn) btn.classList.toggle("on", draft.tags.includes(e));
+}
+function setIntensity(v) { draft.intensity = +v; const el = document.getElementById("ms-int"); if (el) el.textContent = v + "/10"; }
+function saveMood() {
+  if (!draft.mood) { toast("Iltimos, kayfiyatni tanlang"); return; }
+  const note = document.getElementById("ms-note");
+  draft.note = note ? note.value.trim() : "";
+  const m = moodByV(draft.mood);
+  S.moods.push({ t: now(), mood: draft.mood, e: m.e, tags: draft.tags.slice(), intensity: draft.intensity, note: draft.note });
+  save(); touchStreak(); closeSheet();
+  toast("Kayfiyat saqlandi 💜");
+  draft = { mood: null, tags: [], intensity: 5, note: "" };
+  render();
+}
+
+/* ---------- Sheet helpers ---------- */
+function openSheet(html) {
+  modalRoot.innerHTML = `<div class="overlay" onclick="if(event.target===this)closeSheet()"><div class="sheet">${html}</div></div>`;
+}
+function closeSheet() {
+  const ov = modalRoot.querySelector(".overlay");
+  if (!ov) return;
+  ov.style.animation = "fadeIn .2s reverse forwards";
+  const sh = ov.querySelector(".sheet"); if (sh) sh.style.animation = "sheetUp .25s reverse forwards";
+  setTimeout(() => modalRoot.innerHTML = "", 200);
+}
+
+/* =====================================================================
+   SOS / CRISIS
+   ===================================================================== */
+function SOS() {
+  return `<div class="stagger" style="padding-top:4px">
+    <div class="orb-wrap mt"><div class="orb" style="width:84px;height:84px"></div></div>
+    <h1 style="font-size:27px;text-align:center;margin-top:18px">Sen yolg\u02bbiz emassan</h1>
+    <p class="dim" style="text-align:center;font-size:15px;margin-top:10px">Hozir og\u02bbir bo\u02bblishi mumkin. Lekin bu his — vaqtinchalik. Keling, birga shu daqiqadan o\u02bbtamiz.</p>
+
+    <div class="sos-card mt-l">
+      <div style="font-weight:800;font-size:14px;color:var(--rose);letter-spacing:.04em">DARHOL YORDAM</div>
+      <p class="dim" style="font-size:13.5px;margin-top:6px">Agar o\u02bbzingga yoki boshqa birovga zarar yetkazish xavfi bo\u02bblsa, iltimos hoziroq murojaat qil:</p>
+      <a class="call-btn" href="tel:112"><span class="ic" style="background:linear-gradient(135deg,#ff5e6c,#ff8a78)">${I.phone}</span><div style="flex:1"><div style="font-weight:800;font-size:15.5px">112</div><div class="faint" style="font-size:12px">Yagona favqulodda xizmat (24/7)</div></div>${I.chevron}</a>
+      <a class="call-btn" href="tel:103"><span class="ic" style="background:linear-gradient(135deg,#ff8a78,#ffb38a)">${I.phone}</span><div style="flex:1"><div style="font-weight:800;font-size:15.5px">103</div><div class="faint" style="font-size:12px">Tez tibbiy yordam</div></div>${I.chevron}</a>
+      <div class="call-btn" style="cursor:default"><span class="ic" style="background:var(--bg-4)">${I.heart}</span><div style="flex:1"><div style="font-weight:700;font-size:14.5px">Ishonchli insonga gapir</div><div class="faint" style="font-size:12px">Yaqin do\u02bbst, ota-ona yoki ustozga qo\u02bbng\u02bbiroq qil</div></div></div>
+    </div>
+
+    <div class="card pad mt">
+      <div style="font-weight:700;font-size:15px">Shu daqiqada o\u02bbzingni tut</div>
+      <p class="dim" style="font-size:13.5px;margin-top:6px">Bir necha soniyalik nafas yoki yerga qaytish mashqi miyani tinchlantiradi.</p>
+      <div class="grid2 mt">
+        <button class="btn btn-ghost btn-sm" onclick="openTool('breath')">🫁 Nafas olish</button>
+        <button class="btn btn-ghost btn-sm" onclick="openTool('ground')">🌿 5-4-3-2-1</button>
+      </div>
+    </div>
+
+    <div class="card pad mt" onclick="setView('chat')">
+      <div class="row between"><div class="row" style="gap:12px"><div class="orb xs"></div><div style="font-weight:700;font-size:14.5px">Echo bilan gaplashish</div></div>${I.chevron}</div>
+    </div>
+
+    <p class="note mt-l" style="text-align:center">EchoMind tibbiy yordam yoki professional terapiya o\u02bbrnini bosmaydi. Inqiroz holatida iltimos malakali mutaxassisga murojaat qiling.</p>
+  </div>`;
+}
+/* =====================================================================
+   CHAT  (Echo companion)
+   ===================================================================== */
+let chatCounted = false;
+function renderChat() {
+  if (S.chat.length === 0) {
+    S.chat.push({ role: "ai", text: "Salom 🌙 Men Echo — sening yoningda turadigan hamrohman.\n\nBu yer faqat sen uchun: bu yerda hukm yo\u02bbq, shoshilish yo\u02bbq. Bugun yuragingda nima bor?", t: now() });
+    save();
+  }
+  chatCounted = false;
+  const showOpeners = !S.chat.some(m => m.role === "me");
+  root.innerHTML = `
+    <div class="topbar">
+      <button class="icon-btn" onclick="setView('home')">${I.back}</button>
+      <div class="row" style="gap:10px"><div class="orb xs"></div><div><div class="display" style="font-size:16px;font-weight:600;line-height:1">Echo</div><div class="faint" style="font-size:11px">AI hamroh · doim shu yerda</div></div></div>
+      <button class="icon-btn sos" onclick="(backTo='chat',setView('sos'))">SOS</button>
+    </div>
+    <div class="chat-wrap" style="flex:1;min-height:0">
+      <div class="chat-scroll" id="chat-scroll">
+        ${S.chat.map(m => msgHTML(m)).join("")}
+      </div>
+      ${showOpeners ? `<div class="suggest-row" id="openers">${Echo.openers().map(o => `<button class="chip" onclick="quickSend(this.textContent)">${o}</button>`).join("")}</div>` : ""}
+      <div class="inbar">
+        <textarea id="chat-in" rows="1" placeholder="Yuragingdagini yoz..." oninput="growIn(this)"></textarea>
+        <button class="send" id="chat-send" onclick="sendChat()">${I.send}</button>
+      </div>
+    </div>`;
+  scrollChat();
+}
+function msgHTML(m) {
+  if (m.role === "ai") {
+    return `<div class="msg ai"><div class="who"><span class="orb" style="width:16px;height:16px"></span>Echo</div>${esc(m.text)}${m.actionBtn ? `<div><button class="chat-action" onclick="chatGo('${m.actionBtn.go}')">${I.spark} ${m.actionBtn.label}</button></div>` : ""}</div>`;
+  }
+  return `<div class="msg me">${esc(m.text)}</div>`;
+}
+function scrollChat() { const s = document.getElementById("chat-scroll"); if (s) s.scrollTop = s.scrollHeight + 200; }
+function growIn(t) { t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight, 120) + "px"; }
+function chatGo(go) { backTo = "chat"; if (go === "sos") setView("sos"); else openTool(go); }
+function quickSend(text) { const i = document.getElementById("chat-in"); if (i) i.value = text; sendChat(); }
+
+function sendChat() {
+  const input = document.getElementById("chat-in");
+  if (!input) return;
+  const text = input.value.trim();
+  if (!text) return;
+  const op = document.getElementById("openers"); if (op) op.remove();
+  S.chat.push({ role: "me", text, t: now() });
+  if (!chatCounted) { S.stats.sessions++; chatCounted = true; }
+  save();
+  const sc = document.getElementById("chat-scroll");
+  sc.insertAdjacentHTML("beforeend", msgHTML({ role: "me", text }));
+  input.value = ""; growIn(input); scrollChat(); haptic();
+  // typing indicator
+  sc.insertAdjacentHTML("beforeend", `<div class="typing" id="typing"><i></i><i></i><i></i></div>`);
+  scrollChat();
+  const delay = 700 + Math.min(text.length * 14, 1100);
+  setTimeout(() => {
+    const tp = document.getElementById("typing"); if (tp) tp.remove();
+    const r = Echo.reply(text);
+    const msg = { role: "ai", text: r.text, t: now() };
+    if (r.actionBtn) msg.actionBtn = r.actionBtn;
+    if (r.crisis && r.actionBtn) msg.actionBtn = r.actionBtn;
+    S.chat.push(msg); save();
+    const sc2 = document.getElementById("chat-scroll");
+    if (sc2) { sc2.insertAdjacentHTML("beforeend", msgHTML(msg)); scrollChat(); }
+  }, delay);
+}
+
+/* =====================================================================
+   TOOLS HUB
+   ===================================================================== */
+function Tools() {
+  const T = (go, cls, ic, title, desc) => `<button class="tool ${cls}" onclick="openTool('${go}')"><div class="gloss"></div><div class="ic">${ic}</div><div><h3>${title}</h3><p>${desc}</p></div></button>`;
+  return `<div class="stagger">
+    <div style="padding:6px 2px 2px"><div class="eyebrow">Vositalar</div><h1 style="font-size:30px;margin-top:8px">Mashqlar</h1>
+      <p class="dim" style="font-size:14px;margin-top:8px">Isbotlangan terapiya texnikalari asosida — hissiyotlaringizni tushunish va boshqarish uchun.</p></div>
+    <div class="grid2 mt-l">
+      ${T("breath", "t-breath", "🫁", "Nafas olish", "4-7-8 va box nafas — tinchlanish uchun")}
+      ${T("ground", "t-ground", "🌿", "Yerga qaytish", "5-4-3-2-1 sezgilar mashqi")}
+      ${T("cbt", "t-cbt", "🧠", "Fikr kundaligi", "CBT: salbiy fikrlarni qayta ko\u02bbrish")}
+      ${T("dbt", "t-dbt", "💎", "DBT ko\u02bbnikmalari", "Kuchli hislarni boshqarish")}
+      ${T("ifs", "t-ifs", "🪞", "Qismlar bilan ishlash", "IFS: ichki ovozlar bilan muloqot")}
+      ${T("grat", "t-grat", "✨", "Minnatdorlik", "Kayfiyatni ko\u02bbtaruvchi kundalik odat")}
+    </div>
+    <div class="card pad mt-l"><div class="row" style="gap:12px"><div style="font-size:24px">💜</div><p class="note" style="margin:0">Har bir mashq qisqa va sodda. Hech narsani \u201cto\u02bbg\u02bbri\u201d qilishingiz shart emas — shunchaki o\u02bbzingizga vaqt ajrating.</p></div></div>
+  </div>`;
+}
+
+/* ---------- Generic step engine (used by CBT, IFS, Ground, Gratitude) ---------- */
+let flow = null;
+function startFlow(cfg) { flow = { cfg, i: 0, data: {} }; renderStep(); }
+function renderStep() {
+  const f = flow, step = f.cfg.steps[f.i], total = f.cfg.steps.length;
+  const c = document.getElementById("flow"); if (!c) return;
+  let inner = "";
+  if (step.type === "info") inner = `<div class="card card-sheen pad" style="background:linear-gradient(150deg,${step.tint||"rgba(165,139,255,.18)"},var(--glass))"><div style="font-size:34px">${step.emoji || "💜"}</div><p class="dim" style="font-size:15px;margin-top:12px;line-height:1.6">${step.body}</p></div>`;
+  else if (step.type === "text") inner = `<div class="field"><textarea id="f-in" placeholder="${step.placeholder || ""}">${esc(f.data[step.key] || "")}</textarea></div>`;
+  else if (step.type === "scale") { const v = f.data[step.key] || 5; inner = `<div class="field"><div class="row between" style="font-size:12px"><span class="faint">${step.minLbl || "Past"}</span><span class="link" id="f-sc" style="font-size:16px">${v}/10</span><span class="faint">${step.maxLbl || "Yuqori"}</span></div><input class="slider" type="range" min="1" max="10" value="${v}" oninput="flowScale(this.value)"></div>`; }
+  else if (step.type === "pills") { const sel = f.data[step.key]; inner = `<div class="pill-pick">${step.options.map((o, idx) => `<button class="${sel === o ? "on" : ""}" onclick="flowPill(${idx})">${o}</button>`).join("")}</div>`; }
+  c.innerHTML = `
+    <div class="step-dots">${f.cfg.steps.map((s, idx) => `<i class="${idx <= f.i ? "on" : ""}"></i>`).join("")}</div>
+    <div class="screen-anim">
+      <div class="eyebrow mt">${f.cfg.title} · ${f.i + 1}/${total}</div>
+      <h1 style="font-size:24px;margin-top:10px;line-height:1.2">${step.title}</h1>
+      ${step.sub ? `<p class="dim" style="font-size:14.5px;margin-top:10px;line-height:1.55">${step.sub}</p>` : ""}
+      <div class="mt-l">${inner}</div>
+    </div>
+    <div class="row mt-l" style="gap:10px">
+      ${f.i > 0 ? `<button class="btn btn-soft" style="width:auto;padding:15px 22px" onclick="flowPrev()">${I.back}</button>` : ""}
+      <button class="btn btn-primary" onclick="flowNext()">${f.i === total - 1 ? "Tugatish" : "Davom etish"}</button>
+    </div>`;
+}
+function flowScale(v) { flow.data[flow.cfg.steps[flow.i].key] = +v; const el = document.getElementById("f-sc"); if (el) el.textContent = v + "/10"; }
+function flowPill(idx) { const s = flow.cfg.steps[flow.i], o = s.options[idx]; flow.data[s.key] = flow.data[s.key] === o ? null : o; renderStep(); }
+function captureStep() { const s = flow.cfg.steps[flow.i]; if (s.type === "text") { const t = document.getElementById("f-in"); if (t) flow.data[s.key] = t.value.trim(); } if (s.type === "scale" && flow.data[s.key] == null) flow.data[s.key] = 5; }
+function flowPrev() { captureStep(); flow.i--; renderStep(); }
+function flowNext() {
+  captureStep();
+  const s = flow.cfg.steps[flow.i];
+  if (s.required && !flow.data[s.key]) { toast("Iltimos, biror narsa yozing"); return; }
+  if (flow.i < flow.cfg.steps.length - 1) { flow.i++; renderStep(); }
+  else flow.cfg.onDone(flow.data);
+}
+function showResult(html) {
+  const c = document.getElementById("flow"); if (!c) return;
+  c.innerHTML = `<div class="screen-anim center-col" style="text-align:center;padding-top:14px">
+    <div class="orb" style="width:78px;height:78px"></div>
+    ${html}
+    <button class="btn btn-primary mt-l" onclick="goBack()">${I.check} Yakunlash</button>
+    <button class="btn btn-ghost mt" onclick="setView('journal')">Kundalikni ko\u02bbrish</button>
+  </div>`;
+}
+function addJournal(text, kind, mood) { S.journal.unshift({ t: now(), text, kind: kind || "", mood: mood || null }); S.stats.exercises++; save(); }
+
+/* ---------- CBT thought record ---------- */
+function CBT() { setTimeout(() => startFlow(CBT_CFG), 0); return `<div id="flow"></div>`; }
+const CBT_CFG = {
+  title: "Fikr kundaligi", id: "cbt",
+  steps: [
+    { type: "info", emoji: "🧠", body: "CBT (Kognitiv-xulqiy terapiya) g\u02bboyasi sodda: <b>fikrlarimiz</b> his-tuyg\u02bbularimizga ta\u02bbsir qiladi. Ba\u02bbzan miya bizni avtomatik salbiy fikrlarga ishontiradi. Keling, bitta shunday fikrni birga tekshirib ko\u02bbramiz." },
+    { type: "text", key: "situation", required: true, title: "Nima sodir bo\u02bbldi?", sub: "Sizni bezovta qilgan vaziyatni qisqacha yozing. Faqat faktlar.", placeholder: "Masalan: Do\u02bbstim xabarimga javob bermadi." },
+    { type: "text", key: "emotion", required: true, title: "Qanday his qildingiz?", sub: "Bir-ikki so\u02bbz bilan tuyg\u02bbuni nomlang.", placeholder: "Masalan: rad etilgandek, xavotirli" },
+    { type: "scale", key: "before", title: "Bu his qanchalik kuchli edi?", minLbl: "Zaif", maxLbl: "Juda kuchli" },
+    { type: "text", key: "thought", required: true, title: "Xayolingizdan qanday fikr o\u02bbtdi?", sub: "Shu paytdagi avtomatik fikr. Ko\u02bbpincha u \u201cmen...\u201d yoki \u201cu...\u201d deb boshlanadi.", placeholder: "Masalan: U mendan xafa, men yomon do\u02bbstman." },
+    { type: "pills", key: "distortion", title: "Bu fikrda tuzoq bormi?", sub: "Miya ba\u02bbzan o\u02bbylash xatolariga tushadi. Mosini tanlang (yoki \u201cBilmadim\u201d).", options: ["Qora-oq fikrlash", "Falokatlashtirish", "Fikrni o\u02bbqish", "Umumlashtirish", "O\u02bbzini ayblash", "Salbiyga e\u02bbtibor", "His = haqiqat", "Bilmadim"] },
+    { type: "text", key: "balanced", required: true, title: "Endi muvozanatli qarang", sub: "Tasavvur qiling: aziz do\u02bbstingiz shu holatda. Unga nima derdingiz? Boshqa qanday izoh bo\u02bblishi mumkin?", placeholder: "Masalan: U band bo\u02bblgani uchun javob bermagandir. Bitta xabar bizning do\u02bbstligimizni belgilamaydi." },
+    { type: "scale", key: "after", title: "Endi his qanchalik kuchli?", minLbl: "Zaif", maxLbl: "Juda kuchli" }
+  ],
+  onDone(d) {
+    const delta = (d.before || 5) - (d.after || 5);
+    const txt = `🧠 Fikr kundaligi\n\nVaziyat: ${d.situation}\nHis: ${d.emotion} (${d.before}/10)\nAvtomatik fikr: ${d.thought}\n${d.distortion && d.distortion !== "Bilmadim" ? "Tuzoq: " + d.distortion + "\n" : ""}Muvozanatli fikr: ${d.balanced}\nNatija: ${d.after}/10`;
+    addJournal(txt, "CBT");
+    showResult(`<h1 style="font-size:25px;margin-top:18px">Ajoyib ish! 💜</h1>
+      <p class="dim" style="font-size:15px;margin-top:10px">Siz fikringizni avtomatik qabul qilmasdan, uni tekshirdingiz. Bu — haqiqiy mahorat.</p>
+      <div class="card pad mt-l" style="text-align:left;width:100%">
+        <div class="row between"><div><div class="faint" style="font-size:11px;font-weight:700">OLDIN</div><div style="font-size:26px;font-weight:800;color:var(--rose)">${d.before}/10</div></div>
+        <div style="font-size:22px;color:var(--tx-faint)">→</div>
+        <div style="text-align:right"><div class="faint" style="font-size:11px;font-weight:700">KEYIN</div><div style="font-size:26px;font-weight:800;color:var(--mint)">${d.after}/10</div></div></div>
+        ${delta > 0 ? `<p class="dim" style="font-size:13px;margin-top:12px">Hissiyot kuchi ${delta} ball pasaydi. Kichik qadam — katta ahamiyatga ega.</p>` : `<p class="dim" style="font-size:13px;margin-top:12px">Ba\u02bbzan o\u02bbzgarish darhol sezilmaydi — va bu ham normal. Yozganingizning o\u02bbzi muhim qadam.</p>`}
+      </div>`);
+  }
+};
+
+/* ---------- IFS parts work ---------- */
+function IFS() { setTimeout(() => startFlow(IFS_CFG), 0); return `<div id="flow"></div>`; }
+const IFS_CFG = {
+  title: "Qismlar bilan ishlash", id: "ifs",
+  steps: [
+    { type: "info", emoji: "🪞", tint: "rgba(255,158,177,.18)", body: "IFS (Ichki oila tizimi)ga ko\u02bbra, ichimizda turli <b>qismlar</b> bor: tashvishli qism, tanqidchi, yarador bola... Hech biri \u201cyomon\u201d emas — har birining ijobiy niyati bor. Keling, bittasi bilan mehr bilan tanishaylik." },
+    { type: "text", key: "part", required: true, title: "Hozir qaysi qism eng baland?", sub: "Ichingizda eng kuchli tuyg\u02bbu yoki ovoz qaysi? Unga nom bering.", placeholder: "Masalan: Doim qo\u02bbrqadigan tashvishli qismim" },
+    { type: "text", key: "feel", required: true, title: "U qanday his qiladi?", sub: "Bu qism tanangizning qaerida yashaydi? U qanday tuyuladi?", placeholder: "Masalan: Ko\u02bbkragimda og\u02bbirlik, doim ogohlantiradi." },
+    { type: "text", key: "fear", required: true, title: "U nimadan qo\u02bbrqadi?", sub: "Bu qism sizni nimadan himoya qilmoqchi? Eng yomon nima bo\u02bblishidan qo\u02bbrqadi?", placeholder: "Masalan: Meni tashlab ketishlaridan qo\u02bbrqadi." },
+    { type: "text", key: "msg", required: true, title: "Unga mehr bilan xabar yozing", sub: "Bu qismga rahmat ayting — u sizni himoya qilishga harakat qilyapti. Unga nima demoqchisiz?", placeholder: "Masalan: Meni asraganing uchun rahmat. Endi men ham yoningdaman, xavfsizmiz." }
+  ],
+  onDone(d) {
+    const txt = `🪞 Qismlar bilan ishlash\n\nQism: ${d.part}\nU qanday his qiladi: ${d.feel}\nNimadan qo\u02bbrqadi: ${d.fear}\nUnga xabarim: ${d.msg}`;
+    addJournal(txt, "IFS");
+    showResult(`<h1 style="font-size:25px;margin-top:18px">Mehr bilan tanishdingiz 🪞</h1>
+      <p class="dim" style="font-size:15px;margin-top:10px">O\u02bbz qismlaringizga qiziqish va rahm bilan yondashish — ichki shifoning boshlanishi. Bu qism endi yolg\u02bbiz emas.</p>
+      <div class="card pad mt-l" style="text-align:left;width:100%"><div class="faint" style="font-size:11px;font-weight:700;margin-bottom:6px">SIZNING XABARINGIZ</div><p style="font-size:14.5px;line-height:1.55;color:var(--tx)">\u201c${esc(d.msg)}\u201d</p></div>`);
+  }
+};
+
+/* ---------- Grounding 5-4-3-2-1 ---------- */
+function Ground() { setTimeout(() => startFlow(GROUND_CFG), 0); return `<div id="flow"></div>`; }
+const GROUND_CFG = {
+  title: "Yerga qaytish", id: "ground",
+  steps: [
+    { type: "info", emoji: "🌿", tint: "rgba(255,212,155,.18)", body: "Xavotir bizni \u201cbosh ichiga\u201d olib ketadi. 5-4-3-2-1 mashqi sezgilar orqali sizni <b>hozirgi lahzaga</b>, xavfsiz holatga qaytaradi. Shoshmasdan, atrofingizga qarang." },
+    { type: "text", key: "see", required: true, title: "Ko\u02bbrayotgan 5 ta narsa", sub: "Atrofingizdagi 5 ta narsani sanang.", placeholder: "Masalan: deraza, stol, telefon, kitob, chiroq" },
+    { type: "text", key: "hear", required: true, title: "Eshitayotgan 4 ta tovush", sub: "Hozir qanday tovushlarni eshityapsiz?", placeholder: "Masalan: shamol, soat, nafasim, mashina" },
+    { type: "text", key: "touch", required: true, title: "His qilayotgan 3 ta narsa", sub: "Teginish orqali nimani sezyapsiz?", placeholder: "Masalan: kiyimim, stulning yuzasi, oyog\u02bbim" },
+    { type: "text", key: "smell", required: true, title: "Hidlayotgan 2 ta narsa", sub: "Qanday hidlarni sezasiz? (yoki yoqtirgan 2 hidni eslang)", placeholder: "Masalan: choy, toza havo" },
+    { type: "text", key: "taste", required: true, title: "1 ta ta\u02bbm", sub: "Og\u02bbzingizdagi ta\u02bbm yoki yoqtirgan bir ta\u02bbmni eslang.", placeholder: "Masalan: choy ta\u02bbmi" }
+  ],
+  onDone(d) {
+    S.stats.exercises++; save();
+    showResult(`<h1 style="font-size:25px;margin-top:18px">Mana, qaytib keldingiz 🌿</h1>
+      <p class="dim" style="font-size:15px;margin-top:10px">Siz hozirgi lahzaga, xavfsiz nuqtaga qaytdingiz. Sezgilaringiz — har doim sizni shu yerga olib keladigan langar.</p>`);
+  }
+};
+
+/* ---------- Gratitude ---------- */
+function Grat() { setTimeout(() => startFlow(GRAT_CFG), 0); return `<div id="flow"></div>`; }
+const GRAT_CFG = {
+  title: "Minnatdorlik", id: "grat",
+  steps: [
+    { type: "info", emoji: "✨", body: "Minnatdorlik miyani yaxshilikni payqashga o\u02bbrgatadi. Bu kayfiyatni ko\u02bbtaradi, deb ko\u02bbplab tadqiqotlar tasdiqlagan. Kichik narsalar ham hisoblanadi — iliq choydan tortib, bir tabassumgacha." },
+    { type: "text", key: "g1", required: true, title: "Bugun nimadan minnatdorsiz? (1)", placeholder: "Masalan: Quyoshli ob-havo" },
+    { type: "text", key: "g2", required: true, title: "Yana bir narsa (2)", placeholder: "Masalan: Do\u02bbstim bilan kulganimiz" },
+    { type: "text", key: "g3", required: true, title: "Va yana bittasi (3)", placeholder: "Masalan: O\u02bbzimga vaqt ajratganim" }
+  ],
+  onDone(d) {
+    const txt = `✨ Minnatdorlik\n\n1. ${d.g1}\n2. ${d.g2}\n3. ${d.g3}`;
+    addJournal(txt, "Minnatdorlik");
+    showResult(`<h1 style="font-size:25px;margin-top:18px">Chiroyli ✨</h1>
+      <p class="dim" style="font-size:15px;margin-top:10px">Yaxshilikni payqaganingiz uchun rahmat. Bu kichik odat, vaqt o\u02bbtib, katta o\u02bbzgarish keltiradi.</p>`);
+  }
+};
+
+/* ---------- DBT skills ---------- */
+function DBT() {
+  const card = (i, ic, title, desc) => `<button class="tool t-dbt" style="min-height:auto;padding:16px" onclick="openDBT(${i})"><div class="gloss"></div><div class="row" style="gap:13px;width:100%"><div class="ic" style="width:42px;height:42px">${ic}</div><div style="flex:1;text-align:left"><h3 style="font-size:15.5px">${title}</h3><p style="margin-top:3px">${desc}</p></div>${I.chevron}</div></button>`;
+  return `<div class="stagger">
+    <div style="padding:6px 2px 2px"><div class="eyebrow">Dialektik-xulqiy terapiya</div><h1 style="font-size:28px;margin-top:8px">DBT ko\u02bbnikmalari</h1>
+      <p class="dim" style="font-size:14px;margin-top:8px">Hissiyot juda kuchli bo\u02bblganda foydalanish uchun amaliy ko\u02bbnikmalar. O\u02bbzingizga mosini tanlang.</p></div>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:18px">
+      ${card(0, "🛑", "STOP texnikasi", "Impuls bilan harakat qilishdan oldin to\u02bbxtang")}
+      ${card(1, "🌬️", "Sekin nafas", "Nafas chiqarishni uzaytirib tinchlaning")}
+      ${card(2, "🧘", "Mushaklarni bo\u02bbshatish", "Tanadagi taranglikni yumshating")}
+      ${card(3, "🌊", "Radikal qabul", "Kurashni to\u02bbxtatib, azobni kamaytiring")}
+      ${card(4, "🌿", "Sezgilar bilan diqqat", "5-4-3-2-1 yerga qaytish mashqi")}
+    </div>
+  </div>`;
+}
+const DBT_SKILLS = [
+  { ic: "🛑", title: "STOP texnikasi", body: "Kuchli his sizni impulsiv harakatga undaganda, bu 4 qadam yordam beradi:", steps: ["<b>S — To\u02bbxta.</b> Hech narsa qilmang. Bir lahzaga muzlab qoling.", "<b>T — Bir qadam orqaga.</b> Chuqur nafas oling. Vaziyatdan ozgina uzoqlashing.", "<b>O — Kuzating.</b> Tanangizda va atrofingizda nima bo\u02bblyapti? Faktlarni ko\u02bbring.", "<b>P — Ongli harakat qiling.</b> Endi qadriyatlaringizga mos, o\u02bbylangan qaror qabul qiling."] },
+  { ic: "🌬️", title: "Sekin nafas", body: "Nafas chiqarishni nafas olishdan uzunroq qilsangiz, asab tizimi tinchlanadi:", steps: ["4 soniya burun orqali nafas oling.", "6 soniya og\u02bbiz orqali sekin chiqaring.", "Buni 2-3 daqiqa takrorlang.", "Diqqatingizni faqat nafasingizga qarating."], launch: "breath" },
+  { ic: "🧘", title: "Mushaklarni bo\u02bbshatish", body: "Tana va ong bog\u02bbliq. Mushaklarni bo\u02bbshatish hissiy taranglikni ham kamaytiradi:", steps: ["Oyoq panjalaringizni 5 soniya qattiq taranglashtiring, keyin bo\u02bbshating.", "Yuqoriga harakatlaning: boldir, son, qorin, qo\u02bbllar.", "Yelka va yuz mushaklarini taranglashtiring-bo\u02bbshating.", "Har bo\u02bbshatishda \u201cqo\u02bbyib yuboraman\u201d deb o\u02bbylang."] },
+  { ic: "🌊", title: "Radikal qabul", body: "O\u02bbzgartira olmaydigan narsaga qarshilik azobni kuchaytiradi. Qabul qilish — taslim bo\u02bblish emas, balki tinchlik:", steps: ["Vaziyatni o\u02bbzgartira olmasligingizni tan oling.", "\u201cBu hozir shunday\u201d deb o\u02bbzingizga ayting.", "Qarshilik (\u201cbu adolatsiz!\u201d) azobni oshirishini eslang.", "Kichik qadam: shu lahzani qanday bo\u02bblsa shundayligicha qabul qilib turing."] },
+  { ic: "🌿", title: "Sezgilar bilan diqqat", body: "5-4-3-2-1 mashqi sizni hozirgi xavfsiz lahzaga qaytaradi.", steps: [], launch: "ground" }
+];
+function openDBT(i) {
+  const s = DBT_SKILLS[i];
+  const body = `<div class="grab"></div>
+    <div style="font-size:40px;text-align:center">${s.ic}</div>
+    <h2 style="font-size:24px;text-align:center;margin-top:6px">${s.title}</h2>
+    <p class="dim" style="font-size:14.5px;margin-top:12px;line-height:1.55">${s.body}</p>
+    ${s.steps.length ? `<div style="margin-top:16px;display:flex;flex-direction:column;gap:11px">${s.steps.map((st, k) => `<div class="row" style="gap:12px;align-items:flex-start"><div style="width:26px;height:26px;border-radius:50%;background:var(--grad-mint);color:#093a2e;font-weight:800;display:grid;place-items:center;flex:none;font-size:13px">${k + 1}</div><p style="font-size:14px;line-height:1.5;color:var(--tx-dim)">${st}</p></div>`).join("")}</div>` : ""}
+    ${s.launch ? `<button class="btn btn-primary mt-l" onclick="closeSheet();openTool('${s.launch}')">${I.spark} Mashqni boshlash</button>` : `<button class="btn btn-primary mt-l" onclick="dbtDone()">${I.check} Tushundim</button>`}`;
+  openSheet(body);
+}
+function dbtDone() { S.stats.exercises++; save(); closeSheet(); toast("Yaxshi! Bu ko\u02bbnikmani eslab qoling 💎"); render(); }
+
+/* ---------- Breathing (animated) ---------- */
+const PAT = {
+  box: { name: "Box · 4-4-4-4", phases: [["Nafas oling", 4, 1.55], ["Ushlab turing", 4, 1.55], ["Chiqaring", 4, 1], ["Pauza", 4, 1]] },
+  relax: { name: "Tinchlik · 4-7-8", phases: [["Nafas oling", 4, 1.55], ["Ushlab turing", 7, 1.55], ["Chiqaring", 8, 1]] }
+};
+let breath = { key: "box", running: false, pi: 0, cycles: 0 }, breathCounted = false;
+function mountBreath() {
+  breath = { key: "box", running: false, pi: 0, cycles: 0 }; breathCounted = false;
+  const s = document.getElementById("screen");
+  s.innerHTML = `<div class="center-col" style="padding-top:6px">
+    <p class="dim" style="text-align:center;font-size:14px;max-width:300px">Aylanaga ergashing. Nafasingizni uning kengayishi va torayishiga moslang.</p>
+    <div class="row mt" style="gap:8px">
+      <button class="chip on" data-bp="box" onclick="breathPattern('box')">Box · 4-4-4-4</button>
+      <button class="chip" data-bp="relax" onclick="breathPattern('relax')">Tinchlik · 4-7-8</button>
+    </div>
+    <div class="breath-stage">
+      <div class="breath-ring"></div>
+      <div class="breath-circle" id="breath-circle" style="transform:scale(1)">Tayyormisiz?</div>
+    </div>
+    <div class="faint" style="font-size:13px">Sikllar: <span id="b-cyc" style="color:var(--lav-soft);font-weight:800">0</span></div>
+    <div style="width:100%;margin-top:22px">
+      <button class="btn btn-primary" id="b-toggle" onclick="breathToggle()">Boshlash</button>
+      <button class="btn btn-ghost mt" onclick="breathDone()">Tugatdim</button>
+    </div>
+  </div>`;
+}
+function breathPattern(k) { if (breath.running) return; breath.key = k; breath.pi = 0; document.querySelectorAll("[data-bp]").forEach(b => b.classList.toggle("on", b.dataset.bp === k)); }
+function breathToggle() {
+  breath.running = !breath.running;
+  const btn = document.getElementById("b-toggle");
+  if (breath.running) { btn.textContent = "To\u02bbxtatish"; document.querySelectorAll("[data-bp]").forEach(b => b.style.opacity = ".4"); breathStep(); }
+  else { btn.textContent = "Davom etish"; document.querySelectorAll("[data-bp]").forEach(b => b.style.opacity = "1"); const c = document.getElementById("breath-circle"); if (c) c.textContent = "Pauza"; }
+}
+function breathStep() {
+  if (!breath.running) return;
+  const c = document.getElementById("breath-circle"); if (!c) return;
+  const ph = PAT[breath.key].phases[breath.pi];
+  c.style.transitionDuration = ph[1] + "s";
+  c.style.transform = "scale(" + ph[2] + ")";
+  c.textContent = ph[0];
+  setTimeout(() => {
+    if (!breath.running) return;
+    if (!document.getElementById("breath-circle")) { breath.running = false; return; }
+    breath.pi++;
+    if (breath.pi >= PAT[breath.key].phases.length) { breath.pi = 0; breath.cycles++; const cc = document.getElementById("b-cyc"); if (cc) cc.textContent = breath.cycles; }
+    breathStep();
+  }, ph[1] * 1000);
+}
+function breathDone() {
+  if (breath.cycles >= 1 && !breathCounted) { S.stats.exercises++; breathCounted = true; save(); }
+  breath.running = false;
+  toast(breath.cycles >= 1 ? "Yaxshi ish! Nafasingiz bilan tinchlandingiz 💜" : "Istalgan vaqtda qaytib keling 💜");
+  goBack();
+}
+/* =====================================================================
+   JOURNAL
+   ===================================================================== */
+const PROMPTS = ["Bugun meni nima quvontirdi?", "Hozir nimani his qilyapman?", "O\u02bbzimga nima demoqchiman?", "Bugun nimadan minnatdorman?", "Meni nima tashvishga solyapti?", "Bugun o\u02bbzim uchun nima qildim?"];
+let jDraft = { mood: null, text: "" };
+function Journal() {
+  const list = S.journal;
+  return `<div class="stagger">
+    <div class="row between" style="padding:6px 2px 2px;align-items:flex-end">
+      <div><div class="eyebrow">Shaxsiy</div><h1 style="font-size:30px;margin-top:8px">Kundalik</h1></div>
+      <button class="btn btn-primary btn-sm" style="width:auto" onclick="openJournal()">${I.plus} Yangi</button>
+    </div>
+    ${list.length === 0 ? `
+      <div class="card pad mt-l center-col" style="text-align:center;padding:36px 20px">
+        <div style="font-size:42px">📖</div>
+        <h3 style="font-size:19px;margin-top:14px">Kundaligingiz bo\u02bbsh</h3>
+        <p class="dim" style="font-size:14px;margin-top:8px;max-width:280px">Fikrlaringizni yozish — ularni tartibga solishning eng oson yo\u02bbli. Birinchi yozuvni qoldiring.</p>
+        <button class="btn btn-primary mt-l" style="width:auto;padding-left:26px;padding-right:26px" onclick="openJournal()">${I.plus} Birinchi yozuv</button>
+      </div>` : `
+      <div class="mt-l">${list.map(e => entryHTML(e)).join("")}</div>`}
+  </div>`;
+}
+function entryHTML(e) {
+  const m = e.mood ? moodByV(e.mood) : null;
+  const badge = e.kind ? `<span class="badge" style="font-size:10px;padding:3px 9px">${e.kind}</span>` : "";
+  return `<div class="entry">
+    <div class="meta between"><div class="row" style="gap:7px">${m ? `<span class="em">${m.e}</span>` : ""}<span>${fmtDate(e.t)}</span>${badge}</div>
+      <button class="icon-btn" style="width:30px;height:30px;background:transparent;border:none;color:var(--tx-faint)" onclick="delEntry(${e.t})">${I.trash}</button></div>
+    <p>${esc(e.text)}</p>
+  </div>`;
+}
+function openJournal() {
+  jDraft = { mood: null, text: "" };
+  const prompt = PROMPTS[Math.floor(Math.random() * PROMPTS.length)];
+  openSheet(`<div class="grab"></div>
+    <h2 style="font-size:23px;text-align:center">Yangi yozuv</h2>
+    <div class="field"><label>Kayfiyat (ixtiyoriy)</label>
+      <div class="row" style="gap:8px;justify-content:space-between" id="j-moods">
+        ${MOODS.map(m => `<button class="mood" style="aspect-ratio:1;flex:1;font-size:24px" data-v="${m.v}" onclick="jPickMood(${m.v})">${m.e}</button>`).join("")}
+      </div></div>
+    <div class="field"><label>Yozuv</label>
+      <textarea id="j-text" style="min-height:150px" placeholder="${prompt}"></textarea>
+      <div class="scroll-x" style="margin:10px 0 0;padding:0">${PROMPTS.slice(0, 4).map(p => `<button class="chip" onclick="jUsePrompt(this)">${p}</button>`).join("")}</div>
+    </div>
+    <button class="btn btn-primary mt" onclick="saveJournal()">${I.check} Saqlash</button>`);
+}
+function jPickMood(v) { haptic(); jDraft.mood = jDraft.mood === v ? null : v; document.querySelectorAll("#j-moods .mood").forEach(b => { const on = +b.dataset.v === v && jDraft.mood === v; b.classList.toggle("on", on); b.style.background = on ? moodByV(v).c : ""; }); }
+function jUsePrompt(btn) { const t = document.getElementById("j-text"); if (t) { t.value = t.value ? t.value + "\n" + btn.textContent + " " : btn.textContent + " "; t.focus(); } }
+function saveJournal() {
+  const t = document.getElementById("j-text"); const text = t ? t.value.trim() : "";
+  if (!text) { toast("Iltimos, biror narsa yozing"); return; }
+  S.journal.unshift({ t: now(), text, kind: "", mood: jDraft.mood });
+  save(); touchStreak(); closeSheet(); toast("Yozuv saqlandi 💜"); render();
+}
+function delEntry(t) {
+  openSheet(`<div class="grab"></div><h2 style="font-size:21px;text-align:center">Yozuvni o\u02bbchirasizmi?</h2>
+    <p class="dim" style="text-align:center;font-size:14px;margin-top:8px">Bu amalni qaytarib bo\u02bblmaydi.</p>
+    <button class="btn" style="background:linear-gradient(135deg,#ff5e6c,#ff8a78);color:#fff;margin-top:22px" onclick="confirmDel(${t})">${I.trash} O\u02bbchirish</button>
+    <button class="btn btn-ghost mt" onclick="closeSheet()">Bekor qilish</button>`);
+}
+function confirmDel(t) { S.journal = S.journal.filter(e => e.t !== t); save(); closeSheet(); toast("O\u02bbchirildi"); render(); }
+
+/* =====================================================================
+   PROFILE + INSIGHTS + SETTINGS
+   ===================================================================== */
+function Profile() {
+  const recent = S.moods.slice(-7);
+  const avg = S.moods.length ? S.moods.reduce((a, m) => a + m.mood, 0) / S.moods.length : 0;
+  const avgLbl = avg ? moodByV(Math.round(avg)).l : "—";
+  const tagCount = {}; S.moods.forEach(m => (m.tags || []).forEach(t => tagCount[t] = (tagCount[t] || 0) + 1));
+  const topTag = Object.keys(tagCount).sort((a, b) => tagCount[b] - tagCount[a])[0];
+  return `<div class="stagger">
+    <div class="center-col" style="padding-top:14px">
+      <div class="orb" style="width:84px;height:84px"></div>
+      <div class="row" style="gap:8px;margin-top:16px"><h1 style="font-size:25px">${S.name ? esc(S.name) : "Salom!"}</h1>
+        <button class="icon-btn" style="width:32px;height:32px;background:transparent;border:none;color:var(--tx-faint)" onclick="editName()"><svg viewBox="0 0 24 24" ${stroke}><path d="m15 5 4 4M4 20l1-4 9.5-9.5 3 3L8 19l-4 1Z"/></svg></button></div>
+      <div class="faint" style="font-size:13px">EchoMind a\u02bbzosi 💜</div>
+    </div>
+
+    <div class="grid2 mt-l" style="grid-template-columns:repeat(2,1fr);gap:13px">
+      <div class="stat"><div class="num">${S.stats.streak}</div><div class="lbl">KUNLIK SERIYA 🔥</div></div>
+      <div class="stat"><div class="num">${S.moods.length}</div><div class="lbl">KAYFIYAT YOZUVI</div></div>
+      <div class="stat"><div class="num">${S.stats.sessions}</div><div class="lbl">SUHBATLAR</div></div>
+      <div class="stat"><div class="num">${S.stats.exercises}</div><div class="lbl">MASHQLAR</div></div>
+    </div>
+
+    <div class="row between mt-l mb"><h2 style="font-size:19px">Kayfiyat tendensiyasi</h2></div>
+    ${recent.length ? `
+    <div class="card pad">
+      <div class="bars">${recent.map(m => { const mm = moodByV(m.mood); return `<div class="b" style="height:${m.mood / 5 * 100}%;background:linear-gradient(to top,${mm.c},${mm.c}cc)"><span class="d">${new Date(m.t).getDate()}</span></div>`; }).join("")}</div>
+      <div class="divider" style="margin-top:30px"></div>
+      <p class="dim" style="font-size:13.5px">O\u02bbrtacha kayfiyat: <b style="color:var(--tx)">${avgLbl}</b>${topTag ? ` · Eng tez-tez: <b style="color:var(--tx)">${topTag}</b>` : ""}</p>
+    </div>` : `<div class="card pad"><p class="dim" style="font-size:14px;text-align:center;padding:10px 0">Kayfiyatingizni belgilashni boshlang — bu yerda tendensiya paydo bo\u02bbladi.</p></div>`}
+
+    <div class="row between mt-l mb"><h2 style="font-size:19px">Sozlamalar</h2></div>
+    <div class="card" style="padding:4px 16px">
+      <div class="list-row"><div class="ic">${I.spark}</div><div style="flex:1"><div style="font-weight:700;font-size:14.5px">Harakat effektlari</div><div class="faint" style="font-size:12px">Animatsiyalarni yoqish/o\u02bbchirish</div></div><div class="toggle ${S.settings.motion ? "on" : ""}" onclick="toggleMotion()"><i></i></div></div>
+      <div class="list-row"><div class="ic">${I.bell}</div><div style="flex:1"><div style="font-weight:700;font-size:14.5px">Tebranish</div><div class="faint" style="font-size:12px">Bosishda haptik aloqa</div></div><div class="toggle ${S.settings.sound ? "on" : ""}" onclick="toggleSound()"><i></i></div></div>
+      <div class="list-row" onclick="dataExport()"><div class="ic">${I.export}</div><div style="flex:1"><div style="font-weight:700;font-size:14.5px">Ma\u02bblumotlarni yuklab olish</div><div class="faint" style="font-size:12px">Yozuvlaringizni JSON faylga saqlash</div></div>${I.chevron}</div>
+      <div class="list-row" onclick="aboutSheet()"><div class="ic">${I.shield}</div><div style="flex:1"><div style="font-weight:700;font-size:14.5px">EchoMind haqida</div><div class="faint" style="font-size:12px">Maxfiylik va ogohlantirish</div></div>${I.chevron}</div>
+      <div class="list-row" onclick="clearData()"><div class="ic" style="color:var(--red)">${I.trash}</div><div style="flex:1"><div style="font-weight:700;font-size:14.5px;color:var(--red)">Barcha ma\u02bblumotlarni o\u02bbchirish</div></div>${I.chevron}</div>
+    </div>
+    <p class="note mt-l" style="text-align:center;padding:0 10px">EchoMind — bu o\u02bbz-o\u02bbziga g\u02bbamxo\u02bbrlik vositasi, professional psixoterapiya yoki tibbiy yordam o\u02bbrnini bosmaydi. Og\u02bbir holatlarda mutaxassisga murojaat qiling.</p>
+    <p class="faint" style="text-align:center;font-size:11px;margin-top:14px">EchoMind v1.0 · Bitiruv ishi loyihasi · echomindai.me</p>
+  </div>`;
+}
+function editName() {
+  openSheet(`<div class="grab"></div><h2 style="font-size:22px;text-align:center">Sizni qanday chaqiray?</h2>
+    <div class="field mt"><input id="nm" type="text" maxlength="24" placeholder="Ismingiz" value="${esc(S.name)}"></div>
+    <button class="btn btn-primary mt" onclick="saveName()">${I.check} Saqlash</button>`);
+  setTimeout(() => { const n = document.getElementById("nm"); if (n) n.focus(); }, 300);
+}
+function saveName() { const n = document.getElementById("nm"); S.name = n ? n.value.trim() : S.name; save(); closeSheet(); toast("Saqlandi 💜"); render(); }
+function toggleMotion() { haptic(); S.settings.motion = !S.settings.motion; save(); applyMotion(); render(); }
+function toggleSound() { S.settings.sound = !S.settings.sound; save(); haptic(); render(); }
+function applyMotion() { document.getElementById("app").classList.toggle("calm", !S.settings.motion); }
+function dataExport() {
+  try {
+    const data = { exportedAt: new Date().toISOString(), name: S.name, moods: S.moods, journal: S.journal, stats: S.stats };
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a"); a.href = url; a.download = "echomind-data.json"; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast("Ma\u02bblumotlar yuklab olindi");
+  } catch (e) { toast("Yuklab bo\u02bblmadi"); }
+}
+function aboutSheet() {
+  openSheet(`<div class="grab"></div>
+    <div class="center-col"><div class="orb" style="width:60px;height:60px"></div><h2 style="font-size:23px;margin-top:14px">EchoMind haqida</h2></div>
+    <p class="dim" style="font-size:14.5px;margin-top:14px;line-height:1.6">EchoMind — Gen Z uchun yaratilgan hissiy salomatlik hamrohi. U CBT, DBT va IFS kabi isbotlangan terapiya yondashuvlaridan ilhomlangan mashqlar orqali hissiyotlarni tushunish va boshqarishda yordam beradi.</p>
+    <div class="divider"></div>
+    <div class="row" style="gap:12px;align-items:flex-start"><div style="font-size:20px">🔒</div><p class="dim" style="font-size:13.5px;line-height:1.55"><b style="color:var(--tx)">Maxfiylik:</b> Barcha yozuvlaringiz faqat shu qurilmada saqlanadi. Hech qaerga yuborilmaydi.</p></div>
+    <div class="row mt" style="gap:12px;align-items:flex-start"><div style="font-size:20px">⚠️</div><p class="dim" style="font-size:13.5px;line-height:1.55"><b style="color:var(--tx)">Muhim:</b> EchoMind professional terapevt, psixolog yoki shifokor o\u02bbrnini bosa olmaydi. Inqiroz holatida (112) ga yoki ishonchli mutaxassisga murojaat qiling.</p></div>
+    <button class="btn btn-primary mt-l" onclick="closeSheet()">Tushundim</button>`);
+}
+function clearData() {
+  openSheet(`<div class="grab"></div><h2 style="font-size:21px;text-align:center">Hamma narsani o\u02bbchirasizmi?</h2>
+    <p class="dim" style="text-align:center;font-size:14px;margin-top:8px">Barcha kayfiyat yozuvlari, kundalik va suhbatlar butunlay o\u02bbchiriladi. Buni qaytarib bo\u02bblmaydi.</p>
+    <button class="btn" style="background:linear-gradient(135deg,#ff5e6c,#ff8a78);color:#fff;margin-top:22px" onclick="confirmClear()">${I.trash} Ha, o\u02bbchirish</button>
+    <button class="btn btn-ghost mt" onclick="closeSheet()">Bekor qilish</button>`);
+}
+function confirmClear() {
+  S.moods = []; S.journal = []; S.chat = []; S.stats = { streak: 0, lastActive: null, sessions: 0, exercises: 0 };
+  save(); closeSheet(); toast("Barcha ma\u02bblumotlar o\u02bbchirildi"); setView("home");
+}
+
+/* =====================================================================
+   ONBOARDING
+   ===================================================================== */
+const ONB = [
+  { emoji: null, orb: true, title: "EchoMind", sub: "Hissiyotlaringiz uchun xavfsiz, shaxsiy makon. Hukmsiz, shoshilishsiz — faqat sen uchun.", btn: "Boshlash" },
+  { emoji: "💬", title: "Echo seni tinglaydi", sub: "Istalgan vaqtda ko\u02bbnglingdagini ayt. Echo — har doim yoningda turadigan AI hamroh.", btn: "Keyingisi" },
+  { emoji: "🧰", title: "Isbotlangan mashqlar", sub: "CBT, DBT va IFS texnikalari: salbiy fikrlarni qayta ko\u02bbrish, kuchli hislarni boshqarish va ichki tinchlik topish.", btn: "Keyingisi" },
+  { emoji: "🔒", title: "Ma\u02bblumotlaring sirligicha", sub: "Yozuvlaring faqat shu qurilmada saqlanadi. Hech qaerga yuborilmaydi — bu makon faqat senga tegishli.", btn: "Keyingisi" },
+  { emoji: "💜", title: "Bir narsani yodda tut", sub: "EchoMind o\u02bbz-o\u02bbziga g\u02bbamxo\u02bbrlik vositasi — professional terapiya o\u02bbrnini bosmaydi. Og\u02bbir holatlarda mutaxassisga murojaat qil.", btn: "Tushundim", disclaimer: true },
+  { name: true, title: "Seni qanday chaqiray?", sub: "Bu ixtiyoriy — istalgan ismni yozsang bo\u02bbladi.", btn: "EchoMindga kirish" }
+];
+let onbI = 0;
+function startOnb() { onbI = 0; renderOnb(); }
+function renderOnb() {
+  const s = ONB[onbI];
+  onbRoot.innerHTML = `<div class="onb">
+    <div class="step-dots">${ONB.map((_, i) => `<i class="${i <= onbI ? "on" : ""}"></i>`).join("")}</div>
+    <div class="onb-body">
+      <div class="screen-anim center-col" key="${onbI}">
+        ${s.orb ? `<div class="orb"></div>` : `<div style="font-size:74px;filter:drop-shadow(0 10px 24px rgba(181,156,255,.4))">${s.emoji}</div>`}
+        <h1>${s.title}</h1>
+        <p>${s.sub}</p>
+        ${s.name ? `<div class="field" style="width:100%;max-width:320px;margin-top:24px"><input id="onb-name" type="text" maxlength="24" placeholder="Ismingiz (ixtiyoriy)" style="text-align:center;font-size:17px"></div>` : ""}
+      </div>
+    </div>
+    <div>
+      <button class="btn btn-primary" onclick="onbNext()">${s.btn}</button>
+      ${onbI > 0 && !s.name ? `<button class="btn btn-ghost mt" onclick="onbPrev()">Orqaga</button>` : ""}
+      ${onbI === 0 ? `<p class="note mt" style="text-align:center;padding:0 16px">Davom etish orqali siz buni o\u02bbz-o\u02bbziga g\u02bbamxo\u02bbrlik vositasi sifatida ishlatishga rozilik bildirasiz.</p>` : ""}
+    </div>
+  </div>`;
+  if (s.name) setTimeout(() => { const n = document.getElementById("onb-name"); if (n) n.focus(); }, 350);
+}
+function onbNext() {
+  haptic();
+  const s = ONB[onbI];
+  if (s.name) {
+    const n = document.getElementById("onb-name");
+    S.name = n ? n.value.trim() : "";
+    S.onboarded = true; save();
+    onbRoot.style.transition = "opacity .4s"; onbRoot.style.opacity = "0";
+    setTimeout(() => { onbRoot.innerHTML = ""; onbRoot.style.opacity = ""; onbRoot.style.transition = ""; view = "home"; render(); }, 400);
+    return;
+  }
+  onbI++; renderOnb();
+}
+function onbPrev() { if (onbI > 0) { onbI--; renderOnb(); } }
+
+/* =====================================================================
+   INIT
+   ===================================================================== */
+function init() {
+  // motion style rules
+  const st = document.createElement("style");
+  st.textContent = ".calm .aurora b,.calm .orb,.calm .orb::after,.calm .tab.center .echo-orb,.calm .breath-circle,.calm .typing i{animation:none!important}.calm .screen-anim,.calm .stagger>*{animation:none!important}";
+  document.head.appendChild(st);
+  applyMotion();
+
+  if (S.onboarded) render(); else startOnb();
+
+  // hide splash
+  setTimeout(() => { const sp = document.getElementById("splash"); if (sp) sp.classList.add("hide"); }, 1050);
+
+  // service worker (PWA / offline)
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("service-worker.js").catch(() => {});
+    });
+  }
+}
+init();
+  </script>
+</body>
+</html>
